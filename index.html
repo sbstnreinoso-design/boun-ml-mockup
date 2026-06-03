@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BOUN · Mi Página MercadoLibre — Mockup completo</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Proxima+Nova:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Proxima Nova','Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:#EBEBEB;color:#333;-webkit-font-smoothing:antialiased;}
+
+  /* ============ TOP NAV ============ */
+  .mockup-nav{position:sticky;top:0;z-index:100;background:#0A0A0F;border-bottom:3px solid #D4A853;padding:14px 24px;display:flex;align-items:center;gap:16px;overflow-x:auto;white-space:nowrap;box-shadow:0 4px 18px rgba(0,0,0,0.4);}
+  .mockup-nav-title{color:#D4A853;font-weight:900;font-size:14px;letter-spacing:3px;text-transform:uppercase;padding-right:18px;border-right:1px solid rgba(212,168,83,0.3);}
+  .mockup-tab{color:rgba(255,255,255,0.65);font-size:12px;font-weight:600;letter-spacing:0.5px;padding:8px 14px;border-radius:30px;cursor:pointer;transition:all 0.2s;background:transparent;border:1px solid transparent;display:inline-flex;align-items:center;gap:6px;}
+  .mockup-tab:hover{color:#fff;background:rgba(212,168,83,0.1);}
+  .mockup-tab.active{color:#0A0A0F;background:#D4A853;font-weight:700;}
+  .mockup-tab .dot{width:6px;height:6px;border-radius:50%;display:inline-block;}
+
+  /* ============ ML HEADER (simulated) ============ */
+  .ml-header{background:#FFF159;padding:10px 24px;display:flex;align-items:center;gap:20px;}
+  .ml-logo{font-weight:900;font-size:18px;color:#333;line-height:1;}
+  .ml-search{flex:1;max-width:660px;height:36px;background:#fff;border-radius:2px;padding:0 12px;display:flex;align-items:center;color:#999;font-size:13px;box-shadow:0 1px 2px rgba(0,0,0,0.1);}
+  .ml-actions{display:flex;gap:18px;color:#333;font-size:13px;}
+  .ml-cat-bar{background:#FFF159;padding:0 24px 10px;display:flex;gap:24px;align-items:center;font-size:13px;color:#333;border-bottom:1px solid #E6D24E;}
+  .ml-cat-bar a{color:#333;text-decoration:none;cursor:pointer;}
+  .ml-breadcrumb{background:#EBEBEB;padding:10px 24px;font-size:12px;color:#666;}
+  .ml-breadcrumb a{color:#3483FA;text-decoration:none;}
+
+  /* ============ PAGE CONTAINER ============ */
+  .page{display:none;}
+  .page.active{display:block;}
+  .container{max-width:1240px;margin:0 auto;background:#fff;box-shadow:0 0 20px rgba(0,0,0,0.06);}
+
+  /* ============ COMPONENT ANNOTATION ============ */
+  .ann{background:#0A0A0F;color:#D4A853;padding:7px 16px;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;border-bottom:1px solid #2A2A2A;display:flex;align-items:center;gap:10px;}
+  .ann::before{content:'⚙';font-size:11px;}
+  .ann .dim{color:#888;font-weight:400;letter-spacing:0.5px;font-size:9px;margin-left:auto;text-transform:none;}
+  .ann.new{background:linear-gradient(90deg,#0A2818,#1F9E6E);color:#fff;}
+
+  /* ============ ENCABEZADO (header) ============ */
+  /* Logo 500×500 · Mobile 720×160 · Desktop 1920×100 strip + 1920×340 portada en realidad */
+  .encab-portada{position:relative;height:300px;background:radial-gradient(ellipse at 25% 30%,rgba(139,123,216,0.25),transparent 50%),radial-gradient(ellipse at 75% 70%,rgba(255,45,123,0.2),transparent 50%),linear-gradient(135deg,#0A0A0F 0%,#15101F 50%,#0A0A0F 100%);overflow:hidden;display:flex;align-items:center;padding:0 60px;}
+  .encab-portada::before{content:'';position:absolute;inset:0;background-image:radial-gradient(1px 1px at 15% 25%,rgba(255,255,255,0.5),transparent),radial-gradient(1px 1px at 45% 70%,rgba(255,255,255,0.3),transparent),radial-gradient(1px 1px at 75% 35%,rgba(255,255,255,0.5),transparent),radial-gradient(1px 1px at 90% 65%,rgba(255,255,255,0.3),transparent),radial-gradient(1px 1px at 25% 85%,rgba(255,255,255,0.4),transparent),radial-gradient(1px 1px at 60% 15%,rgba(255,255,255,0.4),transparent);}
+  .encab-content{position:relative;z-index:2;color:#fff;max-width:600px;}
+  .encab-eyebrow{font-size:11px;letter-spacing:6px;color:#D4A853;text-transform:uppercase;font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:12px;}
+  .encab-eyebrow::before{content:'';width:32px;height:1px;background:#D4A853;}
+  .encab-title{font-size:52px;font-weight:900;line-height:1;letter-spacing:-2px;margin-bottom:12px;}
+  .encab-title .accent{color:#D4A853;}
+  .encab-sub{font-size:14px;line-height:1.6;color:rgba(255,255,255,0.75);max-width:460px;margin-bottom:20px;font-weight:300;}
+  .encab-badges{display:flex;gap:8px;flex-wrap:wrap;}
+  .encab-badge{background:rgba(255,255,255,0.08);border:1px solid rgba(212,168,83,0.4);color:#fff;padding:6px 14px;border-radius:30px;font-size:11px;font-weight:500;letter-spacing:0.5px;backdrop-filter:blur(10px);}
+  .encab-chips{position:absolute;right:60px;top:50%;transform:translateY(-50%);display:flex;gap:10px;z-index:1;}
+  .chip{width:76px;height:76px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:11px;color:#fff;box-shadow:0 8px 24px rgba(0,0,0,0.4);border:2px solid rgba(255,255,255,0.1);text-align:center;line-height:1.1;position:relative;}
+  .chip span{font-size:8px;opacity:0.7;margin-top:2px;}
+  .chip-sleep{background:linear-gradient(135deg,#8B7BD8,#5B4FC2);}
+  .chip-music{background:linear-gradient(135deg,#FF2D7B,#C71B5F);}
+  .chip-swim{background:linear-gradient(135deg,#2DC6FF,#0A8FCC);}
+  .chip-moto{background:linear-gradient(135deg,#FF8A1F,#CC6600);}
+  .chip-ind{background:linear-gradient(135deg,#FFD60A,#CCA800);color:#1A1A1A;}
+  .chip-pet{background:linear-gradient(135deg,#3ECF8E,#1F9E6E);}
+  .chip-pet::after{content:'NUEVO';position:absolute;top:-6px;right:-6px;background:#FF2D7B;color:#fff;font-size:7px;padding:2px 5px;border-radius:8px;letter-spacing:1px;font-weight:800;}
+
+  /* ============ BRAND BAR (logo flotante de tienda + stats) ============ */
+  .brand-bar{background:#0A0A0F;padding:18px 40px;display:flex;align-items:center;gap:24px;border-bottom:3px solid #D4A853;}
+  .brand-logo{width:72px;height:72px;background:#000;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;font-size:24px;letter-spacing:-1px;flex-shrink:0;border:2px solid #D4A853;position:relative;}
+  .brand-logo .heart{position:absolute;top:18px;color:#fff;font-size:10px;}
+  .brand-info{flex:1;color:#fff;}
+  .brand-name{font-size:22px;font-weight:800;letter-spacing:-0.5px;display:flex;align-items:center;gap:10px;margin-bottom:4px;}
+  .verified{background:#3483FA;color:#fff;width:18px;height:18px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:10px;}
+  .brand-tagline{font-size:12px;color:rgba(255,255,255,0.7);font-weight:300;}
+  .brand-stats{display:flex;gap:28px;}
+  .stat-num{font-size:18px;font-weight:800;color:#D4A853;line-height:1;}
+  .stat-lbl{font-size:10px;color:rgba(255,255,255,0.6);text-transform:uppercase;letter-spacing:1px;margin-top:3px;}
+  .medal{background:linear-gradient(135deg,#00A650,#008C44);color:#fff;padding:8px 14px;border-radius:4px;font-size:11px;font-weight:700;letter-spacing:1px;text-align:center;line-height:1.3;}
+  .medal small{display:block;font-size:9px;opacity:0.9;font-weight:500;}
+
+  /* ============ CUPONES BAR ============ */
+  .cupon-strip{background:linear-gradient(90deg,#FFD60A,#FFC700);padding:14px 40px;display:flex;align-items:center;gap:20px;justify-content:center;}
+  .cupon-card{background:#fff;border:2px dashed #0A0A0F;border-radius:8px;padding:8px 18px;display:flex;align-items:center;gap:10px;}
+  .cupon-pct{font-size:18px;font-weight:900;color:#0A0A0F;}
+  .cupon-txt{font-size:11px;color:#333;font-weight:600;letter-spacing:0.5px;}
+  .cupon-code{background:#0A0A0F;color:#D4A853;font-family:monospace;padding:3px 10px;border-radius:4px;font-size:11px;font-weight:700;}
+
+  /* ============ OFERTA RELÁMPAGO ============ */
+  .of-relampago{background:linear-gradient(135deg,#FF2D7B 0%,#FF6E22 100%);padding:24px 40px;color:#fff;display:flex;align-items:center;gap:24px;position:relative;overflow:hidden;}
+  .of-relampago::before{content:'⚡';position:absolute;font-size:300px;right:-40px;top:-80px;opacity:0.06;transform:rotate(-12deg);}
+  .of-eyebrow{font-size:10px;letter-spacing:4px;font-weight:700;text-transform:uppercase;opacity:0.9;}
+  .of-title{font-size:30px;font-weight:900;letter-spacing:-1px;line-height:1;margin:6px 0 10px;}
+  .of-timer{display:flex;gap:8px;align-items:center;}
+  .of-timer-cell{background:rgba(0,0,0,0.4);color:#fff;padding:6px 10px;border-radius:4px;font-weight:800;font-size:18px;font-family:'Inter',monospace;min-width:38px;text-align:center;}
+  .of-timer-sep{font-size:18px;font-weight:900;}
+  .of-products{margin-left:auto;display:flex;gap:10px;}
+  .of-product{background:#fff;border-radius:6px;padding:10px;width:140px;text-align:center;}
+  .of-product-img{width:100%;aspect-ratio:1;border-radius:4px;margin-bottom:6px;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:9px;letter-spacing:1px;}
+  .of-product-price{color:#0A0A0F;font-weight:900;font-size:14px;}
+  .of-product-old{color:#999;font-size:10px;text-decoration:line-through;}
+  .of-product-off{color:#00A650;font-size:10px;font-weight:700;margin-left:4px;}
+
+  /* ============ BANNER PRINCIPAL ============ */
+  .banner-principal{position:relative;height:280px;background:linear-gradient(135deg,#0A0A0F 0%,#1A1135 50%,#0A0A0F 100%);overflow:hidden;display:flex;align-items:center;padding:0 60px;color:#fff;}
+  .banner-principal::after{content:'';position:absolute;right:-100px;top:50%;transform:translateY(-50%);width:600px;height:600px;background:radial-gradient(circle,rgba(212,168,83,0.15) 0%,transparent 60%);border-radius:50%;}
+  .bp-content{position:relative;z-index:2;max-width:60%;}
+  .bp-eyebrow{font-size:11px;letter-spacing:5px;color:#D4A853;text-transform:uppercase;font-weight:700;margin-bottom:14px;}
+  .bp-title{font-size:46px;font-weight:900;letter-spacing:-1.5px;line-height:1;margin-bottom:14px;}
+  .bp-sub{font-size:15px;line-height:1.5;opacity:0.8;font-weight:300;max-width:480px;margin-bottom:18px;}
+  .bp-cta{display:inline-flex;align-items:center;gap:8px;background:#D4A853;color:#0A0A0F;padding:12px 24px;border-radius:30px;font-weight:700;font-size:13px;letter-spacing:1px;text-transform:uppercase;}
+
+  /* ============ BANNER SECUNDARIO ============ */
+  .banner-sec{position:relative;height:160px;display:flex;align-items:center;padding:0 50px;color:#fff;overflow:hidden;}
+  .banner-sec-content{position:relative;z-index:2;max-width:55%;}
+  .bs-eyebrow{font-size:10px;letter-spacing:4px;text-transform:uppercase;font-weight:700;opacity:0.9;margin-bottom:6px;}
+  .bs-title{font-size:26px;font-weight:900;letter-spacing:-0.5px;line-height:1.1;margin-bottom:6px;}
+  .bs-sub{font-size:12px;opacity:0.85;font-weight:300;line-height:1.4;max-width:380px;}
+  .bs-cta{position:absolute;right:50px;top:50%;transform:translateY(-50%);background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.4);backdrop-filter:blur(10px);padding:10px 18px;border-radius:30px;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;}
+  .bs-pet{background:linear-gradient(135deg,#0A2818 0%,#1F9E6E 60%,#3ECF8E 100%);}
+  .bs-newsletter{background:linear-gradient(135deg,#1A1A1A 0%,#444 100%);}
+
+  /* ============ SECTION TITLE BAR ============ */
+  .sec-title-bar{padding:26px 40px 14px;display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1px solid #F0F0F0;}
+  .sec-h2{font-size:22px;font-weight:800;color:#0A0A0F;letter-spacing:-0.5px;}
+  .sec-h2 .acc{color:#D4A853;font-weight:400;font-size:18px;margin-left:6px;}
+  .sec-link{color:#3483FA;text-decoration:none;font-size:13px;font-weight:600;}
+
+  /* ============ PRODUCTO DESTACADO ============ */
+  .prod-destacado{padding:20px 40px;display:flex;gap:30px;align-items:center;background:linear-gradient(135deg,#FAFAFA 0%,#F0F0F0 100%);border-left:6px solid #D4A853;margin:0 0 1px;}
+  .pd-img{width:200px;aspect-ratio:1;background:#fff;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 4px 18px rgba(0,0,0,0.08);}
+  .pd-img .mock{width:80%;height:80%;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:12px;letter-spacing:1px;}
+  .pd-info{flex:1;}
+  .pd-badge{background:#FFF159;color:#0A0A0F;padding:4px 10px;font-size:10px;font-weight:800;border-radius:2px;letter-spacing:1px;display:inline-block;margin-bottom:8px;}
+  .pd-name{font-size:18px;font-weight:600;color:#0A0A0F;margin-bottom:8px;line-height:1.3;}
+  .pd-rating{font-size:12px;color:#3483FA;margin-bottom:10px;}
+  .pd-rating .stars{color:#3483FA;}
+  .pd-price-old{font-size:13px;color:#999;text-decoration:line-through;}
+  .pd-price{font-size:32px;font-weight:300;color:#0A0A0F;}
+  .pd-discount{font-size:14px;color:#00A650;font-weight:700;margin-left:6px;}
+  .pd-ship{color:#00A650;font-size:12px;font-weight:600;margin-top:6px;}
+  .pd-cta{background:#3483FA;color:#fff;border:none;padding:10px 22px;border-radius:6px;font-weight:600;font-size:13px;margin-top:12px;}
+
+  /* ============ CARRUSEL DE PRODUCTOS ============ */
+  .carrusel{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:#F0F0F0;padding:1px 0;}
+  .prod-card{background:#fff;padding:14px;position:relative;}
+  .prod-img{width:100%;aspect-ratio:1;background:#F5F5F5;border-radius:6px;margin-bottom:8px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+  .prod-img .mock{width:80%;height:80%;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:10px;letter-spacing:1px;text-align:center;padding:6px;}
+  .badge-mv{position:absolute;top:6px;left:6px;background:#FFF159;color:#333;padding:2px 7px;font-size:9px;font-weight:700;border-radius:2px;}
+  .badge-nu{position:absolute;top:6px;left:6px;background:linear-gradient(90deg,#FF2D7B,#FF8A1F);color:#fff;padding:2px 7px;font-size:9px;font-weight:800;border-radius:2px;letter-spacing:1px;}
+  .badge-full{position:absolute;top:6px;right:6px;background:#00A650;color:#fff;padding:2px 7px;font-size:9px;font-weight:700;border-radius:2px;}
+  .pr-old{font-size:10px;color:#999;text-decoration:line-through;}
+  .pr-price{font-size:18px;font-weight:400;color:#333;line-height:1;margin:2px 0;}
+  .pr-off{font-size:11px;color:#00A650;font-weight:600;margin-left:4px;}
+  .pr-name{font-size:11px;color:#666;line-height:1.3;margin-top:5px;height:30px;overflow:hidden;}
+  .pr-ship{font-size:10px;color:#00A650;font-weight:600;margin-top:5px;}
+  .pr-rating{font-size:10px;color:#666;margin-top:3px;}
+
+  /* ============ GALERÍA DE PRODUCTOS (2 filas grid) ============ */
+  .galeria{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:1fr 1fr;gap:1px;background:#F0F0F0;padding:1px;}
+
+  /* ============ CARRUSEL DE CATEGORÍAS ============ */
+  .cat-carrusel{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:#F0F0F0;padding:1px;}
+  .cat-card{background:#fff;padding:18px 12px;text-align:center;position:relative;overflow:hidden;cursor:pointer;}
+  .cat-icon{width:80px;height:80px;border-radius:50%;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:36px;position:relative;box-shadow:0 6px 18px rgba(0,0,0,0.1);}
+  .cat-icon.s{background:linear-gradient(135deg,#8B7BD8,#5B4FC2);color:#fff;}
+  .cat-icon.m{background:linear-gradient(135deg,#FF2D7B,#C71B5F);color:#fff;}
+  .cat-icon.w{background:linear-gradient(135deg,#2DC6FF,#0A8FCC);color:#fff;}
+  .cat-icon.mo{background:linear-gradient(135deg,#FF8A1F,#CC6600);color:#fff;}
+  .cat-icon.i{background:linear-gradient(135deg,#FFD60A,#CCA800);color:#0A0A0F;}
+  .cat-icon.p{background:linear-gradient(135deg,#3ECF8E,#1F9E6E);color:#fff;position:relative;}
+  .cat-icon.p::after{content:'NUEVO';position:absolute;top:-4px;right:-12px;background:#FF2D7B;color:#fff;font-size:7px;padding:2px 6px;border-radius:8px;letter-spacing:1px;font-weight:800;}
+  .cat-name{font-weight:800;font-size:12px;color:#0A0A0F;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px;}
+  .cat-desc{font-size:10px;color:#666;line-height:1.4;}
+
+  /* ============ GALERÍA DE CATEGORÍAS ============ */
+  .cat-galeria{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:14px 40px;}
+  .cat-gal-card{position:relative;height:200px;border-radius:8px;overflow:hidden;display:flex;align-items:flex-end;padding:20px;color:#fff;cursor:pointer;}
+  .cat-gal-card::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(0,0,0,0.7) 100%);}
+  .cat-gal-content{position:relative;z-index:2;width:100%;}
+  .cat-gal-title{font-size:22px;font-weight:900;letter-spacing:-0.5px;margin-bottom:4px;line-height:1;}
+  .cat-gal-sub{font-size:11px;opacity:0.9;font-weight:400;}
+  .cat-gal-link{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-top:8px;display:inline-block;border-bottom:1px solid rgba(255,255,255,0.5);padding-bottom:2px;}
+  .bg-sleep-c{background:linear-gradient(135deg,#1A1335 0%,#5B4FC2 50%,#8B7BD8 100%);}
+  .bg-music-c{background:linear-gradient(135deg,#2A0A1A 0%,#C71B5F 50%,#FF2D7B 100%);}
+  .bg-swim-c{background:linear-gradient(135deg,#062538 0%,#0A8FCC 50%,#2DC6FF 100%);}
+  .bg-moto-c{background:linear-gradient(135deg,#2A1500 0%,#CC6600 50%,#FF8A1F 100%);}
+  .bg-ind-c{background:linear-gradient(135deg,#2A2200 0%,#CCA800 50%,#FFD60A 100%);color:#1A1A1A;}
+  .bg-pet-c{background:linear-gradient(135deg,#0A2818 0%,#1F9E6E 60%,#3ECF8E 100%);}
+
+  /* ============ ETIQUETAS DE PRODUCTO (Shoppable) ============ */
+  .shoppable{padding:0 40px;background:#fff;}
+  .shop-img{position:relative;height:420px;background:linear-gradient(135deg,#15101F,#2A1D45);border-radius:8px;margin:14px 0;overflow:hidden;display:flex;align-items:center;justify-content:center;}
+  .shop-img::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle at 30% 40%,rgba(139,123,216,0.3),transparent 50%),radial-gradient(circle at 70% 60%,rgba(255,45,123,0.2),transparent 50%);}
+  .shop-bg-text{position:absolute;color:rgba(255,255,255,0.06);font-size:200px;font-weight:900;letter-spacing:-12px;}
+  .shop-tag{position:absolute;background:#fff;border-radius:10px;padding:10px;display:flex;gap:10px;align-items:center;box-shadow:0 8px 24px rgba(0,0,0,0.3);min-width:200px;}
+  .shop-tag::before{content:'';position:absolute;width:28px;height:28px;background:#D4A853;border-radius:50%;border:3px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,0.3);}
+  .shop-tag::after{content:'+';position:absolute;color:#0A0A0F;font-weight:900;font-size:16px;}
+  .shop-tag-img{width:50px;height:50px;border-radius:6px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:9px;font-weight:800;letter-spacing:1px;flex-shrink:0;}
+  .shop-tag-info{font-size:11px;}
+  .shop-tag-name{font-weight:700;color:#0A0A0F;margin-bottom:2px;font-size:12px;}
+  .shop-tag-price{color:#0A0A0F;font-weight:800;font-size:13px;}
+  .shop-tag-price small{color:#00A650;font-size:9px;font-weight:700;margin-left:3px;}
+
+  .tag-1{top:18%;left:12%;}
+  .tag-1::before{top:-14px;left:-14px;}
+  .tag-1::after{top:-9px;left:-7px;}
+  .tag-2{top:55%;left:55%;}
+  .tag-2::before{top:-14px;left:-14px;}
+  .tag-2::after{top:-9px;left:-7px;}
+  .tag-3{top:25%;right:8%;}
+  .tag-3::before{top:-14px;right:-14px;}
+  .tag-3::after{top:-9px;right:-7px;}
+
+  /* ============ LISTA DE CONTENIDO (Blog cards) ============ */
+  .lista-cont{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:14px 40px;}
+  .blog-card{background:#fff;border-radius:8px;overflow:hidden;border:1px solid #F0F0F0;cursor:pointer;transition:transform 0.2s;}
+  .blog-card-img{height:180px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:36px;position:relative;}
+  .blog-card-img::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,0.4) 100%);}
+  .blog-tag{position:absolute;top:12px;left:12px;background:rgba(255,255,255,0.95);color:#0A0A0F;padding:4px 10px;border-radius:30px;font-size:9px;font-weight:800;letter-spacing:1px;text-transform:uppercase;z-index:2;}
+  .blog-card-body{padding:18px;}
+  .blog-title{font-size:15px;font-weight:800;color:#0A0A0F;line-height:1.3;margin-bottom:8px;}
+  .blog-excerpt{font-size:12px;color:#666;line-height:1.5;margin-bottom:12px;height:54px;overflow:hidden;}
+  .blog-read{color:#3483FA;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;}
+
+  /* ============ TEXTO BLOCK ============ */
+  .texto-block{padding:40px;text-align:center;background:#fff;border-top:1px solid #F0F0F0;border-bottom:1px solid #F0F0F0;}
+  .tx-eyebrow{font-size:11px;letter-spacing:5px;color:#D4A853;font-weight:700;text-transform:uppercase;margin-bottom:14px;}
+  .tx-title{font-size:32px;font-weight:900;color:#0A0A0F;letter-spacing:-1px;line-height:1.1;margin-bottom:14px;max-width:680px;margin-left:auto;margin-right:auto;}
+  .tx-body{max-width:680px;margin:0 auto;font-size:15px;line-height:1.7;color:#444;}
+  .tx-body strong{color:#0A0A0F;}
+  .tx-cta{display:inline-block;background:#0A0A0F;color:#D4A853;padding:12px 28px;border-radius:30px;font-weight:700;font-size:13px;letter-spacing:1px;text-transform:uppercase;margin-top:22px;}
+
+  /* ============ VIDEO BLOCK ============ */
+  .video-block{padding:30px 40px;background:#fff;}
+  .video-wrap{position:relative;height:380px;border-radius:10px;overflow:hidden;background:linear-gradient(135deg,#0A0A0F,#1F1A2E);display:flex;align-items:center;justify-content:center;}
+  .video-wrap::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle at 50% 50%,rgba(212,168,83,0.15),transparent 60%);}
+  .video-play{width:84px;height:84px;background:rgba(212,168,83,0.95);color:#0A0A0F;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:32px;cursor:pointer;position:relative;z-index:2;box-shadow:0 8px 30px rgba(0,0,0,0.4);}
+  .video-info{position:absolute;left:30px;bottom:30px;color:#fff;z-index:3;}
+  .video-title{font-size:22px;font-weight:800;letter-spacing:-0.5px;margin-bottom:4px;}
+  .video-sub{font-size:12px;opacity:0.8;}
+
+  /* ============ TRUST BANNER ============ */
+  .trust{background:#0A0A0F;padding:28px 40px;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;border-top:3px solid #D4A853;}
+  .trust-i{display:flex;align-items:center;gap:14px;color:#fff;}
+  .trust-i-icon{width:44px;height:44px;background:rgba(212,168,83,0.15);border:1px solid rgba(212,168,83,0.4);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;color:#D4A853;flex-shrink:0;}
+  .trust-i h4{font-size:12px;font-weight:700;margin-bottom:2px;letter-spacing:0.5px;}
+  .trust-i p{font-size:10px;color:rgba(255,255,255,0.7);font-weight:300;line-height:1.4;}
+
+  /* ============ NEW BADGE FLOATING ============ */
+  .new-flag{display:inline-block;background:linear-gradient(90deg,#FF2D7B,#FF8A1F);color:#fff;padding:4px 10px;border-radius:30px;font-size:9px;font-weight:800;letter-spacing:2px;text-transform:uppercase;box-shadow:0 4px 12px rgba(255,45,123,0.4);margin-bottom:8px;}
+
+  /* ============ PRODUCT IMAGE COLORS ============ */
+  .im-sleep{background:linear-gradient(135deg,#8B7BD8,#5B4FC2);}
+  .im-music{background:linear-gradient(135deg,#FF2D7B,#C71B5F);}
+  .im-swim{background:linear-gradient(135deg,#2DC6FF,#0A8FCC);}
+  .im-moto{background:linear-gradient(135deg,#FF8A1F,#CC6600);}
+  .im-ind{background:linear-gradient(135deg,#FFD60A,#CCA800);color:#1A1A1A;}
+  .im-pet{background:linear-gradient(135deg,#3ECF8E,#1F9E6E);}
+
+  /* ============ BLOG ARTICLE LAYOUT ============ */
+  .article-hero{position:relative;height:380px;display:flex;align-items:center;padding:0 60px;color:#fff;overflow:hidden;}
+  .article-hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0.2) 0%,rgba(0,0,0,0.5) 100%);}
+  .article-hero-content{position:relative;z-index:2;max-width:60%;}
+  .article-cat{font-size:11px;letter-spacing:5px;font-weight:700;text-transform:uppercase;margin-bottom:14px;display:inline-block;padding:6px 14px;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.4);border-radius:30px;backdrop-filter:blur(10px);}
+  .article-title{font-size:50px;font-weight:900;letter-spacing:-2px;line-height:1;margin-bottom:14px;}
+  .article-sub{font-size:16px;line-height:1.5;opacity:0.92;font-weight:300;}
+  .article-meta{margin-top:18px;font-size:11px;opacity:0.75;letter-spacing:1px;text-transform:uppercase;display:flex;gap:18px;}
+  .article-content{padding:50px 80px;max-width:920px;margin:0 auto;}
+  .article-content h3{font-size:24px;font-weight:800;color:#0A0A0F;margin:30px 0 14px;letter-spacing:-0.5px;}
+  .article-content p{font-size:16px;line-height:1.8;color:#333;margin-bottom:18px;}
+  .article-content ul{margin:14px 0 22px 22px;}
+  .article-content li{font-size:15px;line-height:1.8;color:#333;margin-bottom:8px;}
+  .article-quote{border-left:4px solid #D4A853;padding:14px 24px;margin:24px 0;background:#FAFAFA;font-style:italic;color:#555;font-size:16px;line-height:1.6;}
+
+  /* ============ FOOTER SPACE ============ */
+  .footer-space{height:30px;background:#EBEBEB;}
+
+  /* ============ FLOATING INDICATOR ============ */
+  .ml-badge{position:fixed;bottom:18px;right:18px;background:#0A0A0F;color:#D4A853;padding:10px 18px;border-radius:30px;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;box-shadow:0 8px 24px rgba(0,0,0,0.3);border:1px solid #D4A853;z-index:50;}
+
+  /* ============ COMPONENT LEGEND ============ */
+  .legend-page{padding:40px;background:#fff;}
+  .legend-title{font-size:32px;font-weight:900;color:#0A0A0F;letter-spacing:-1px;margin-bottom:8px;}
+  .legend-sub{color:#666;font-size:14px;margin-bottom:30px;}
+  .legend-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+  .legend-card{padding:18px;border:1px solid #EEE;border-radius:8px;background:#FAFAFA;}
+  .legend-card h4{font-size:14px;font-weight:800;color:#0A0A0F;margin-bottom:6px;display:flex;align-items:center;gap:8px;}
+  .legend-card .legend-icon{width:24px;height:24px;background:#D4A853;color:#0A0A0F;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;}
+  .legend-card p{font-size:12px;color:#666;line-height:1.5;}
+  .legend-card .specs{font-size:10px;color:#888;margin-top:8px;font-family:monospace;}
+  .legend-card.new{border:2px solid #3ECF8E;background:#F0FDF7;}
+  .legend-card.new::after{content:'NUEVO';display:inline-block;background:#FF2D7B;color:#fff;font-size:9px;font-weight:800;padding:2px 8px;border-radius:30px;letter-spacing:1px;margin-left:6px;}
+
+  /* ============ Helpers for hero icon decor ============ */
+  .decor-icon{position:absolute;right:8%;top:50%;transform:translateY(-50%);font-size:120px;opacity:0.7;}
+
+</style>
+</head>
+<body>
+
+<!-- ============ TOP NAV with all pages ============ -->
+<div class="mockup-nav">
+  <span class="mockup-nav-title">🎨 MOCKUP BOUN · MI PÁGINA ML</span>
+  <span class="mockup-tab active" onclick="goPage('inicio',this)">🏠 Inicio</span>
+  <span class="mockup-tab" onclick="goPage('conoce',this)">✨ Conoce BOUN</span>
+  <span class="mockup-tab" onclick="goPage('blog-sleep',this)"><span class="dot" style="background:#8B7BD8"></span>Blog Sleep</span>
+  <span class="mockup-tab" onclick="goPage('blog-music',this)"><span class="dot" style="background:#FF2D7B"></span>Blog Music</span>
+  <span class="mockup-tab" onclick="goPage('blog-swim',this)"><span class="dot" style="background:#2DC6FF"></span>Blog Swim</span>
+  <span class="mockup-tab" onclick="goPage('blog-moto',this)"><span class="dot" style="background:#FF8A1F"></span>Blog Moto</span>
+  <span class="mockup-tab" onclick="goPage('blog-ind',this)"><span class="dot" style="background:#FFD60A"></span>Blog Industrial</span>
+  <span class="mockup-tab" onclick="goPage('blog-pets',this)"><span class="dot" style="background:#3ECF8E"></span>Blog Pets ⭐</span>
+  <span class="mockup-tab" onclick="goPage('cat-mascotas',this)">🐾 Cat Mascotas</span>
+  <span class="mockup-tab" onclick="goPage('componentes',this)">📋 Componentes ML</span>
+</div>
+
+<!-- ML simulated header -->
+<div class="ml-header">
+  <div class="ml-logo">mercado<br>libre</div>
+  <div class="ml-search">Buscar productos, marcas y más...</div>
+  <div class="ml-actions"><span>Mis compras</span><span>Favoritos</span><span>🛒</span></div>
+</div>
+<div class="ml-cat-bar">
+  <a>Categorías ▾</a><a>Ofertas</a><a>Cupones</a><a>Vender</a>
+</div>
+<div class="ml-breadcrumb">
+  <a>Inicio</a> › <a>Tiendas oficiales</a> › <span style="color:#333;">BOUN</span>
+</div>
+
+
+<!-- ============================== -->
+<!-- PÁGINA 1: INICIO -->
+<!-- ============================== -->
+<div class="page active" id="inicio">
+<div class="container">
+
+  <!-- 1. ENCABEZADO -->
+  <div class="ann">1 · ENCABEZADO (Header)<span class="dim">Logo 500×500 · Img móvil 720×160 · Img escritorio 1920×100 strip + portada dinámica</span></div>
+  <div class="encab-portada">
+    <div class="encab-content">
+      <div class="encab-eyebrow">Tienda Oficial · MercadoLíder Platinum</div>
+      <h1 class="encab-title">SILENCIO<br><span class="accent">A LA MEDIDA.</span></h1>
+      <p class="encab-sub">Tapones premium para cada momento. Diseñados en Colombia, certificados internacionalmente.</p>
+      <div class="encab-badges">
+        <span class="encab-badge">⚡ Envío 24h</span>
+        <span class="encab-badge">🛡 Garantía 12 meses</span>
+        <span class="encab-badge">★ 4.8 / 5</span>
+      </div>
+    </div>
+    <div class="encab-chips">
+      <div class="chip chip-sleep">SLEEP<span>24 dB</span></div>
+      <div class="chip chip-music">MUSIC<span>22 dB</span></div>
+      <div class="chip chip-swim">SWIM<span>27 dB</span></div>
+      <div class="chip chip-moto">MOTO<span>28 dB</span></div>
+      <div class="chip chip-ind">IND.<span>32 dB</span></div>
+      <div class="chip chip-pet">PETS<span>NUEVO</span></div>
+    </div>
+  </div>
+
+  <!-- BRAND BAR (parte del encabezado en realidad) -->
+  <div class="brand-bar">
+    <div class="brand-logo">B<span class="heart">♥</span></div>
+    <div class="brand-info">
+      <div class="brand-name">BOUN <span class="verified">✓</span></div>
+      <div class="brand-tagline">Tienda oficial · Tapones auditivos premium · Colombia 🇨🇴</div>
+    </div>
+    <div class="brand-stats">
+      <div><div class="stat-num">+10K</div><div class="stat-lbl">Ventas</div></div>
+      <div><div class="stat-num">+720</div><div class="stat-lbl">Seguidores</div></div>
+      <div><div class="stat-num">4.8★</div><div class="stat-lbl">Reputación</div></div>
+    </div>
+    <div class="medal">PLATINUM<small>MercadoLíder</small></div>
+  </div>
+
+  <!-- 2. CUPONES -->
+  <div class="ann">2 · CUPONES<span class="dim">Sistema nativo ML · Auto-aparece si hay cupones activos</span></div>
+  <div class="cupon-strip">
+    <div class="cupon-card"><span class="cupon-pct">15%</span><div><div class="cupon-txt">OFF EN TU PRIMERA COMPRA</div><span class="cupon-code">BOUN15</span></div></div>
+    <div class="cupon-card"><span class="cupon-pct">20%</span><div><div class="cupon-txt">SOLO PARA SEGUIDORES</div><span class="cupon-code">FAN20</span></div></div>
+    <div class="cupon-card"><span class="cupon-pct">10%</span><div><div class="cupon-txt">LÍNEA PETS RECIÉN LANZADA</div><span class="cupon-code">PETS10</span></div></div>
+  </div>
+
+  <!-- 3. OFERTA RELÁMPAGO -->
+  <div class="ann">3 · OFERTA RELÁMPAGO<span class="dim">Sistema nativo ML · Descuentos por tiempo limitado</span></div>
+  <div class="of-relampago">
+    <div>
+      <div class="of-eyebrow">⚡ Oferta relámpago</div>
+      <div class="of-title">¡Hasta 40% OFF!</div>
+      <div class="of-timer">
+        <span class="of-timer-cell">04</span><span class="of-timer-sep">:</span>
+        <span class="of-timer-cell">22</span><span class="of-timer-sep">:</span>
+        <span class="of-timer-cell">18</span>
+      </div>
+    </div>
+    <div class="of-products">
+      <div class="of-product"><div class="of-product-img im-sleep">SLEEP</div><div class="of-product-old">$45.000</div><div class="of-product-price">$27.000<span class="of-product-off">40%</span></div></div>
+      <div class="of-product"><div class="of-product-img im-music">MUSIC</div><div class="of-product-old">$69.999</div><div class="of-product-price">$49.999<span class="of-product-off">29%</span></div></div>
+      <div class="of-product"><div class="of-product-img im-pet">PETS</div><div class="of-product-old">$78.900</div><div class="of-product-price">$54.900<span class="of-product-off">30%</span></div></div>
+    </div>
+  </div>
+
+  <!-- 4. BANNER PRINCIPAL -->
+  <div class="ann">4 · BANNER PRINCIPAL<span class="dim">Imagen hero ancha con texto destacado</span></div>
+  <div class="banner-principal">
+    <div class="bp-content">
+      <div class="bp-eyebrow">6 líneas · 1 marca · todos los silencios</div>
+      <h2 class="bp-title">Tu oído merece<br>protección inteligente.</h2>
+      <p class="bp-sub">Desde dormir profundo hasta sumergirte en agua. Pasando por músicos, motos, industria y ahora también tu mascota.</p>
+      <a class="bp-cta">Conoce todas las líneas →</a>
+    </div>
+  </div>
+
+  <!-- 5. CARRUSEL DE CATEGORÍAS -->
+  <div class="ann">5 · CARRUSEL DE CATEGORÍAS<span class="dim">Las 6 líneas BOUN como acceso directo</span></div>
+  <div class="sec-title-bar"><h3 class="sec-h2">Encuentra tu línea<span class="acc">· 6 categorías</span></h3><a class="sec-link">Ver todas →</a></div>
+  <div class="cat-carrusel">
+    <div class="cat-card"><div class="cat-icon s">😴</div><div class="cat-name">Sleep</div><div class="cat-desc">Dormir profundo</div></div>
+    <div class="cat-card"><div class="cat-icon m">🎧</div><div class="cat-name">Music</div><div class="cat-desc">HiFi conciertos</div></div>
+    <div class="cat-card"><div class="cat-icon w">🌊</div><div class="cat-name">Swim</div><div class="cat-desc">Agua + ducha</div></div>
+    <div class="cat-card"><div class="cat-icon mo">🏍️</div><div class="cat-name">Moto</div><div class="cat-desc">Anti-viento</div></div>
+    <div class="cat-card"><div class="cat-icon i">⚒️</div><div class="cat-name">Industrial</div><div class="cat-desc">EPP certificado</div></div>
+    <div class="cat-card"><div class="cat-icon p">🐾</div><div class="cat-name">Pets</div><div class="cat-desc">Anti-estrés</div></div>
+  </div>
+
+  <!-- 6. PRODUCTO DESTACADO -->
+  <div class="ann">6 · PRODUCTO DESTACADO<span class="dim">Featured único con CTA fuerte</span></div>
+  <div class="prod-destacado">
+    <div class="pd-img"><div class="mock im-sleep">BOUN SLEEP</div></div>
+    <div class="pd-info">
+      <span class="pd-badge">★ MÁS VENDIDO · TOP 1</span>
+      <div class="pd-name">Tapa Oídos Dormir BOUN — Silicona Premium 24dB SNR</div>
+      <div class="pd-rating"><span class="stars">★★★★★</span> 4.8 (401 calificaciones · 209 reseñas)</div>
+      <div class="pd-price-old">$ 45.000</div>
+      <div class="pd-price">$ 24.849<span class="pd-discount">45% OFF</span></div>
+      <div class="pd-ship">✓ Envío gratis · ⚡ Llega mañana · FULL</div>
+      <button class="pd-cta">Comprar ahora</button>
+    </div>
+  </div>
+
+  <!-- 7. CARRUSEL: MÁS VENDIDOS -->
+  <div class="ann">7 · CARRUSEL DE PRODUCTOS · Más vendidos<span class="dim">Selección manual o automática · 8 productos</span></div>
+  <div class="sec-title-bar"><h3 class="sec-h2">⭐ Los más vendidos<span class="acc">· top BOUN</span></h3><a class="sec-link">Ver todos →</a></div>
+  <div class="carrusel">
+    <div class="prod-card"><div class="prod-img"><div class="mock im-sleep">SLEEP 24</div><span class="badge-mv">MÁS VENDIDO</span><span class="badge-full">FULL</span></div><div class="pr-old">$45.000</div><div class="pr-price">$24.849<span class="pr-off">45% OFF</span></div><div class="pr-name">Tapa Oídos Dormir Protectores Auditivos</div><div class="pr-rating">★ 4.8 (401)</div><div class="pr-ship">Envío gratis</div></div>
+    <div class="prod-card"><div class="prod-img"><div class="mock im-music">MUSIC PRO</div><span class="badge-mv">MÁS VENDIDO</span><span class="badge-full">FULL</span></div><div class="pr-old">$89.999</div><div class="pr-price">$69.999<span class="pr-off">22% OFF</span></div><div class="pr-name">Tapones Oídos Reutilizables Música HiFi</div><div class="pr-rating">★ 4.7 (218)</div><div class="pr-ship">Envío gratis</div></div>
+    <div class="prod-card"><div class="prod-img"><div class="mock im-ind">IND 32</div><span class="badge-full">FULL</span></div><div class="pr-old">$70.000</div><div class="pr-price">$60.200<span class="pr-off">14% OFF</span></div><div class="pr-name">Tapón Auditivo Industrial 32dB SNR</div><div class="pr-rating">★ 4.9 (87)</div><div class="pr-ship">Envío gratis</div></div>
+    <div class="prod-card"><div class="prod-img"><div class="mock im-moto">MOTO 28</div><span class="badge-full">FULL</span></div><div class="pr-price">$48.900</div><div class="pr-name">Tapones para Motociclista Anti-Viento</div><div class="pr-rating">★ 4.6 (54)</div><div class="pr-ship">Envío gratis</div></div>
+    <div class="prod-card"><div class="prod-img"><div class="mock im-pet">PETS DOG</div><span class="badge-nu">NUEVO</span><span class="badge-full">FULL</span></div><div class="pr-price">$39.900</div><div class="pr-name">Tapones para Mascotas · Talla S/M/L</div><div class="pr-rating">★ Pre-lanzamiento</div><div class="pr-ship">Envío gratis</div></div>
+  </div>
+
+  <!-- 8. BANNER SECUNDARIO: PETS -->
+  <div class="ann new">8 · BANNER SECUNDARIO · LÍNEA PETS<span class="dim">Driving traffic a la nueva categoría</span></div>
+  <div class="banner-sec bs-pet">
+    <div class="banner-sec-content">
+      <div class="bs-eyebrow">⭐ Recién lanzado · línea 06</div>
+      <div class="bs-title">Mascotas BOUN</div>
+      <div class="bs-sub">Protección auditiva para fuegos artificiales, tormentas y transporte. Para perros, gatos y caballos.</div>
+    </div>
+    <span class="bs-cta">Ver línea Pets →</span>
+    <div class="decor-icon">🐾</div>
+  </div>
+
+  <!-- 9. GALERÍA DE PRODUCTOS · Sleep -->
+  <div class="ann">9 · GALERÍA DE PRODUCTOS · Sleep<span class="dim">Diseño grilla 2 filas · 8 productos</span></div>
+  <div class="sec-title-bar"><h3 class="sec-h2">Línea Sleep<span class="acc">· descanso profundo</span></h3><a class="sec-link">Ver todos →</a></div>
+  <div class="galeria">
+    <div class="prod-card"><div class="prod-img"><div class="mock im-sleep">SLEEP ORIG</div></div><div class="pr-price">$24.849</div><div class="pr-name">Sleep Original · 24 dB</div><div class="pr-ship">Envío gratis</div></div>
+    <div class="prod-card"><div class="prod-img"><div class="mock im-sleep">SLEEP MAX</div></div><div class="pr-price">$45.900</div><div class="pr-name">Sleep Max · silicona premium</div><div class="pr-ship">Envío gratis</div></div>
+    <div class="prod-card"><div class="prod-img"><div class="mock im-sleep">SLEEP KIDS</div></div><div class="pr-price">$28.900</div><div class="pr-name">Sleep Kids · talla infantil</div><div class="pr-ship">Envío gratis</div></div>
+    <div class="prod-card"><div class="prod-img"><div class="mock im-sleep">SLEEP TRAVEL</div></div><div class="pr-price">$38.500</div><div class="pr-name">Sleep Travel · + antifaz</div><div class="pr-ship">Envío gratis</div></div>
+    <div class="prod-card"><div class="prod-img"><div class="mock im-sleep">PACK 5</div></div><div class="pr-price">$78.900</div><div class="pr-name">Sleep Pack 5 pares</div><div class="pr-ship">Envío gratis</div></div>
+    <div class="prod-card"><div class="prod-img"><div class="mock im-sleep">RONQ-X</div></div><div class="pr-price">$52.900</div><div class="pr-name">Sleep Anti-Ronquidos</div><div class="pr-ship">Envío gratis</div></div>
+    <div class="prod-card"><div class="prod-img"><div class="mock im-sleep">COUPLE</div></div><div class="pr-price">$65.000</div><div class="pr-name">Sleep Couple · 2 pares</div><div class="pr-ship">Envío gratis</div></div>
+    <div class="prod-card"><div class="prod-img"><div class="mock im-sleep">ANTIFAZ</div></div><div class="pr-price">$28.000</div><div class="pr-name">Sleep Antifaz Premium</div><div class="pr-ship">Envío gratis</div></div>
+  </div>
+
+  <!-- 10. ETIQUETAS DE PRODUCTO (Shoppable) -->
+  <div class="ann new">10 · ETIQUETAS DE PRODUCTO <span style="color:#3ECF8E;margin-left:6px;">NUEVO</span><span class="dim">Imagen shoppable con tags clickeables</span></div>
+  <div class="sec-title-bar"><h3 class="sec-h2">Crea tu rutina ideal<span class="acc">· toca un producto</span></h3></div>
+  <div class="shoppable">
+    <div class="shop-img">
+      <div class="shop-bg-text">SLEEP</div>
+      <div class="shop-tag tag-1">
+        <div class="shop-tag-img im-sleep">SLEEP</div>
+        <div class="shop-tag-info"><div class="shop-tag-name">Sleep Original</div><div class="shop-tag-price">$24.849<small>45% OFF</small></div></div>
+      </div>
+      <div class="shop-tag tag-2">
+        <div class="shop-tag-img im-sleep">ANTIFAZ</div>
+        <div class="shop-tag-info"><div class="shop-tag-name">Antifaz Premium</div><div class="shop-tag-price">$28.000</div></div>
+      </div>
+      <div class="shop-tag tag-3">
+        <div class="shop-tag-img im-sleep">PACK 5</div>
+        <div class="shop-tag-info"><div class="shop-tag-name">Pack 5 pares</div><div class="shop-tag-price">$78.900</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 11. LISTA DE CONTENIDO (Blog cards) -->
+  <div class="ann">11 · LISTA DE CONTENIDO · BLOG BOUN<span class="dim">Acceso directo a artículos · cada uno lleva a una subpágina</span></div>
+  <div class="sec-title-bar"><h3 class="sec-h2">📖 Aprende sobre protección auditiva<span class="acc">· blog BOUN</span></h3><a class="sec-link">Ver todos →</a></div>
+  <div class="lista-cont">
+    <div class="blog-card" onclick="goPage('blog-sleep', document.querySelectorAll('.mockup-tab')[2])">
+      <div class="blog-card-img bg-sleep-c"><span class="blog-tag">RUTINAS</span>😴</div>
+      <div class="blog-card-body">
+        <div class="blog-title">Rutina perfecta del sueño: 7 pasos para dormir como nunca</div>
+        <div class="blog-excerpt">Cómo crear un ambiente óptimo de descanso usando tapones Sleep + 6 hábitos respaldados por especialistas.</div>
+        <span class="blog-read">Leer artículo →</span>
+      </div>
+    </div>
+    <div class="blog-card" onclick="goPage('blog-music', document.querySelectorAll('.mockup-tab')[3])">
+      <div class="blog-card-img bg-music-c"><span class="blog-tag">GUÍA MÚSICOS</span>🎧</div>
+      <div class="blog-card-body">
+        <div class="blog-title">Músicos y DJs: por qué necesitas filtros de alta fidelidad</div>
+        <div class="blog-excerpt">La diferencia entre tapones genéricos y profesionales: cómo proteger tu oído sin matar la música.</div>
+        <span class="blog-read">Leer artículo →</span>
+      </div>
+    </div>
+    <div class="blog-card" onclick="goPage('blog-swim', document.querySelectorAll('.mockup-tab')[4])">
+      <div class="blog-card-img bg-swim-c"><span class="blog-tag">NATACIÓN</span>🌊</div>
+      <div class="blog-card-body">
+        <div class="blog-title">Adiós oído de nadador: cuidado auditivo en el agua</div>
+        <div class="blog-excerpt">Por qué la otitis externa se previene con un buen sellado y cómo elegir tu Swim ideal según tu uso.</div>
+        <span class="blog-read">Leer artículo →</span>
+      </div>
+    </div>
+    <div class="blog-card" onclick="goPage('blog-moto', document.querySelectorAll('.mockup-tab')[5])">
+      <div class="blog-card-img bg-moto-c"><span class="blog-tag">MOTOCICLISTAS</span>🏍️</div>
+      <div class="blog-card-body">
+        <div class="blog-title">El silbido del viento puede dañar tu oído más que el motor</div>
+        <div class="blog-excerpt">A 100 km/h el ruido sobrepasa los 100 dB. Tapones Moto los reducen sin tapar voces ni bocinas.</div>
+        <span class="blog-read">Leer artículo →</span>
+      </div>
+    </div>
+    <div class="blog-card" onclick="goPage('blog-ind', document.querySelectorAll('.mockup-tab')[6])">
+      <div class="blog-card-img bg-ind-c"><span class="blog-tag">EPP · SST</span>⚒️</div>
+      <div class="blog-card-body">
+        <div class="blog-title">Normativa de protección auditiva industrial en Colombia</div>
+        <div class="blog-excerpt">Qué exige la resolución 1796 de 2018 sobre EPP auditivo y cómo cumplir sin gastar de más.</div>
+        <span class="blog-read">Leer artículo →</span>
+      </div>
+    </div>
+    <div class="blog-card" onclick="goPage('blog-pets', document.querySelectorAll('.mockup-tab')[7])">
+      <div class="blog-card-img bg-pet-c"><span class="blog-tag">MASCOTAS · NUEVO</span>🐾</div>
+      <div class="blog-card-body">
+        <div class="blog-title">Diciembre sin pánico: protege a tu mascota de los fuegos artificiales</div>
+        <div class="blog-excerpt">Cómo introducir los tapones Pets paso a paso para que tu perro o gato los acepte sin estrés.</div>
+        <span class="blog-read">Leer artículo →</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 12. CARRUSEL: NUEVA LÍNEA PETS -->
+  <div class="ann new">12 · CARRUSEL · LÍNEA PETS<span class="dim">Selección automática por agrupador "Mascotas"</span></div>
+  <div class="sec-title-bar"><h3 class="sec-h2"><span class="new-flag">NUEVO</span>Línea Pets · protección animal<span class="acc">· estrena con 10% OFF</span></h3><a class="sec-link">Ver todos →</a></div>
+  <div class="carrusel">
+    <div class="prod-card"><div class="prod-img"><div class="mock im-pet">PETS DOG</div><span class="badge-nu">NUEVO</span><span class="badge-full">FULL</span></div><div class="pr-price">$39.900</div><div class="pr-name">Pets Dog · tallas S/M/L · fuegos artificiales</div><div class="pr-ship">Envío gratis</div></div>
+    <div class="prod-card"><div class="prod-img"><div class="mock im-pet">PETS CAT</div><span class="badge-nu">NUEVO</span><span class="badge-full">FULL</span></div><div class="pr-price">$35.900</div><div class="pr-name">Pets Cat · silicona suave · baño + grooming</div><div class="pr-ship">Envío gratis</div></div>
+    <div class="prod-card"><div class="prod-img"><div class="mock im-pet">ANTI-STRESS</div><span class="badge-nu">NUEVO</span><span class="badge-full">FULL</span></div><div class="pr-price">$52.900</div><div class="pr-name">Pets Anti-Stress · kit completo tormentas</div><div class="pr-ship">Envío gratis</div></div>
+    <div class="prod-card"><div class="prod-img"><div class="mock im-pet">RASCADOR</div><span class="badge-mv" style="background:#00A650;color:#fff;">42% OFF</span><span class="badge-full">FULL</span></div><div class="pr-old">$1.699.999</div><div class="pr-price">$985.999<span class="pr-off">42% OFF</span></div><div class="pr-name">Rascador Árbol para Gatos · 5 Niveles</div><div class="pr-ship">Envío gratis</div></div>
+    <div class="prod-card"><div class="prod-img"><div class="mock im-pet">COCHE</div><span class="badge-mv" style="background:#00A650;color:#fff;">33% OFF</span><span class="badge-full">FULL</span></div><div class="pr-old">$1.499.999</div><div class="pr-price">$999.999<span class="pr-off">33% OFF</span></div><div class="pr-name">Coche Mascotas Guacal Transporte 2.0</div><div class="pr-ship">Envío gratis</div></div>
+  </div>
+
+  <!-- 13. GALERÍA DE CATEGORÍAS (con imágenes) -->
+  <div class="ann">13 · GALERÍA DE CATEGORÍAS<span class="dim">Grid 3×2 con imagen custom por categoría</span></div>
+  <div class="sec-title-bar"><h3 class="sec-h2">Explora por uso<span class="acc">· encuentra tu silencio</span></h3></div>
+  <div class="cat-galeria">
+    <div class="cat-gal-card bg-sleep-c"><div class="cat-gal-content"><div class="cat-gal-title">SLEEP</div><div class="cat-gal-sub">Descanso profundo · 24-32 dB</div><span class="cat-gal-link">Ver productos →</span></div></div>
+    <div class="cat-gal-card bg-music-c"><div class="cat-gal-content"><div class="cat-gal-title">MUSIC</div><div class="cat-gal-sub">HiFi para músicos · 22 dB plano</div><span class="cat-gal-link">Ver productos →</span></div></div>
+    <div class="cat-gal-card bg-swim-c"><div class="cat-gal-content"><div class="cat-gal-title">SWIM</div><div class="cat-gal-sub">Silicona impermeable · 27 dB</div><span class="cat-gal-link">Ver productos →</span></div></div>
+    <div class="cat-gal-card bg-moto-c"><div class="cat-gal-content"><div class="cat-gal-title">MOTO</div><div class="cat-gal-sub">Anti-viento sin tapar voces · 28 dB</div><span class="cat-gal-link">Ver productos →</span></div></div>
+    <div class="cat-gal-card bg-ind-c"><div class="cat-gal-content"><div class="cat-gal-title">INDUSTRIAL</div><div class="cat-gal-sub">EPP certificado · 32 dB SNR</div><span class="cat-gal-link">Ver productos →</span></div></div>
+    <div class="cat-gal-card bg-pet-c"><div class="cat-gal-content"><span class="new-flag">NUEVO</span><div class="cat-gal-title">PETS</div><div class="cat-gal-sub">Anti-estrés animal · perros · gatos</div><span class="cat-gal-link">Ver productos →</span></div></div>
+  </div>
+
+  <!-- 14. VIDEO -->
+  <div class="ann">14 · VIDEO<span class="dim">Video destacado con título + descripción</span></div>
+  <div class="video-block">
+    <div class="video-wrap">
+      <div class="video-play">▶</div>
+      <div class="video-info">
+        <div class="video-title">Conoce BOUN en 90 segundos</div>
+        <div class="video-sub">El proceso detrás de cada tapón · grabado en nuestra fábrica en Medellín</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 15. TEXTO -->
+  <div class="ann">15 · TEXTO<span class="dim">Bloque editorial con título + cuerpo + CTA</span></div>
+  <div class="texto-block">
+    <div class="tx-eyebrow">— SOBRE BOUN —</div>
+    <h2 class="tx-title">Diseñamos protección auditiva para cada momento de la vida.</h2>
+    <p class="tx-body">
+      Somos una marca colombiana especializada en tapones auditivos premium. Desde dormir profundo hasta sumergirte en el agua, pasando por motociclistas, músicos, industrias y ahora también <strong>tu mejor amigo</strong>. <strong>Seis líneas, una sola promesa:</strong> silencio inteligente, comodidad real y la mejor garantía del mercado.
+    </p>
+    <a class="tx-cta">Conoce más →</a>
+  </div>
+
+  <!-- 16. BANNER SECUNDARIO NEWSLETTER -->
+  <div class="ann">16 · BANNER SECUNDARIO · Newsletter<span class="dim">Suscripción a novedades + ofertas</span></div>
+  <div class="banner-sec bs-newsletter">
+    <div class="banner-sec-content">
+      <div class="bs-eyebrow">📧 Comunidad BOUN</div>
+      <div class="bs-title">Sé el primero en saber</div>
+      <div class="bs-sub">Síguenos en MercadoLibre y recibe descuentos exclusivos en cada nuevo lanzamiento. +720 personas ya lo hicieron.</div>
+    </div>
+    <span class="bs-cta">Seguir tienda ★</span>
+  </div>
+
+  <!-- 17. TRUST -->
+  <div class="ann">17 · TRUST BANNER<span class="dim">Reasons-to-believe finales</span></div>
+  <div class="trust">
+    <div class="trust-i"><div class="trust-i-icon">⚡</div><div><h4>Envío 24h</h4><p>Servientrega · cobertura nacional</p></div></div>
+    <div class="trust-i"><div class="trust-i-icon">🛡</div><div><h4>Garantía 12 meses</h4><p>Cambio sin preguntas</p></div></div>
+    <div class="trust-i"><div class="trust-i-icon">★</div><div><h4>MercadoLíder Platinum</h4><p>+10.000 ventas verificadas</p></div></div>
+    <div class="trust-i"><div class="trust-i-icon">🏷</div><div><h4>Producto original</h4><p>Tienda oficial BOUN</p></div></div>
+  </div>
+
+</div>
+<div class="footer-space"></div>
+</div>
+
+
+<!-- ============================== -->
+<!-- PÁGINA 2: CONOCE BOUN -->
+<!-- ============================== -->
+<div class="page" id="conoce">
+<div class="container">
+
+  <div class="ann">SUBPÁGINA · CONOCE BOUN<span class="dim">Template: Blog · Storytelling de la marca</span></div>
+
+  <div class="article-hero" style="background:linear-gradient(135deg,#0A0A0F 0%,#15101F 50%,#0A0A0F 100%);">
+    <div class="article-hero-content">
+      <div class="article-cat">SOBRE NOSOTROS</div>
+      <h1 class="article-title">Somos BOUN.<br>El silencio,<br>nuestra obsesión.</h1>
+      <p class="article-sub">Una marca colombiana que nació para que el ruido del mundo no robe tu descanso, tu música, tu paz.</p>
+    </div>
+    <div style="position:absolute;right:60px;top:50%;transform:translateY(-50%);font-size:200px;color:rgba(212,168,83,0.15);font-weight:900;letter-spacing:-15px;z-index:1;">B♥</div>
+  </div>
+
+  <div class="ann">VIDEO BRAND STORY</div>
+  <div class="video-block">
+    <div class="video-wrap">
+      <div class="video-play">▶</div>
+      <div class="video-info">
+        <div class="video-title">Nuestra historia</div>
+        <div class="video-sub">Cómo dos hermanos crearon una marca de protección auditiva en Colombia</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ann">TEXTO · MANIFIESTO</div>
+  <div class="texto-block">
+    <div class="tx-eyebrow">— MANIFIESTO —</div>
+    <h2 class="tx-title">Creemos que el silencio es un derecho.</h2>
+    <p class="tx-body">
+      En 2019 empezamos en una mesa de cocina con una pregunta simple: <strong>¿por qué nadie hace tapones auditivos buenos y bonitos en Colombia?</strong> Los importados eran caros, los locales no funcionaban. Hoy somos <strong>BOUN</strong>: 6 líneas, +10.000 clientes felices, MercadoLíder Platinum y una promesa que no negociamos — <em>silencio inteligente, garantía real</em>.
+    </p>
+  </div>
+
+  <div class="ann">GALERÍA DE PRODUCTOS · Bestsellers</div>
+  <div class="sec-title-bar"><h3 class="sec-h2">Nuestros bestsellers<span class="acc">· los favoritos</span></h3></div>
+  <div class="galeria" style="grid-template-rows:1fr;">
+    <div class="prod-card"><div class="prod-img"><div class="mock im-sleep">SLEEP</div><span class="badge-mv">MÁS VENDIDO</span></div><div class="pr-price">$24.849</div><div class="pr-name">Sleep Original</div><div class="pr-ship">Envío gratis</div></div>
+    <div class="prod-card"><div class="prod-img"><div class="mock im-music">MUSIC</div><span class="badge-mv">MÁS VENDIDO</span></div><div class="pr-price">$69.999</div><div class="pr-name">Music HiFi</div><div class="pr-ship">Envío gratis</div></div>
+    <div class="prod-card"><div class="prod-img"><div class="mock im-ind">IND</div></div><div class="pr-price">$60.200</div><div class="pr-name">Industrial 32dB</div><div class="pr-ship">Envío gratis</div></div>
+    <div class="prod-card"><div class="prod-img"><div class="mock im-pet">PETS</div><span class="badge-nu">NUEVO</span></div><div class="pr-price">$39.900</div><div class="pr-name">Pets Dog</div><div class="pr-ship">Envío gratis</div></div>
+  </div>
+
+  <div class="ann">LISTA DE CONTENIDO · Hitos</div>
+  <div class="sec-title-bar"><h3 class="sec-h2">Nuestros hitos<span class="acc">· 5 años creciendo</span></h3></div>
+  <div class="lista-cont">
+    <div class="blog-card"><div class="blog-card-img" style="background:linear-gradient(135deg,#1A1A1A,#444);"><span class="blog-tag">2019</span>🚀</div><div class="blog-card-body"><div class="blog-title">El comienzo</div><div class="blog-excerpt">Lanzamos los primeros tapones Sleep en MercadoLibre Colombia. 50 ventas el primer mes.</div></div></div>
+    <div class="blog-card"><div class="blog-card-img" style="background:linear-gradient(135deg,#D4A853,#A8843F);"><span class="blog-tag">2022</span>🏆</div><div class="blog-card-body"><div class="blog-title">MercadoLíder Platinum</div><div class="blog-excerpt">Llegamos al estatus más alto de ML por consistencia, reputación y volumen.</div></div></div>
+    <div class="blog-card"><div class="blog-card-img bg-pet-c"><span class="blog-tag">2026 · HOY</span>🐾</div><div class="blog-card-body"><div class="blog-title">Línea Pets</div><div class="blog-excerpt">Lanzamos la 6ta línea, dedicada al bienestar animal: anti-estrés y protección.</div></div></div>
+  </div>
+
+  <div class="trust">
+    <div class="trust-i"><div class="trust-i-icon">⚡</div><div><h4>Envío 24h</h4><p>Servientrega · nacional</p></div></div>
+    <div class="trust-i"><div class="trust-i-icon">🛡</div><div><h4>Garantía 12 meses</h4><p>Cambio sin preguntas</p></div></div>
+    <div class="trust-i"><div class="trust-i-icon">★</div><div><h4>Platinum</h4><p>+10K ventas</p></div></div>
+    <div class="trust-i"><div class="trust-i-icon">🏷</div><div><h4>Original</h4><p>Tienda oficial</p></div></div>
+  </div>
+
+</div>
+<div class="footer-space"></div>
+</div>
+
+
+<!-- ============================== -->
+<!-- BLOG: SLEEP -->
+<!-- ============================== -->
+<div class="page" id="blog-sleep">
+<div class="container">
+  <div class="ann">SUBPÁGINA BLOG · RUTINA DEL SUEÑO<span class="dim">Template: Blog · Encabezado + Banner + Texto + Video + Lista + Carrusel</span></div>
+
+  <div class="article-hero bg-sleep-c">
+    <div class="article-hero-content">
+      <div class="article-cat">SLEEP · RUTINAS</div>
+      <h1 class="article-title">Rutina perfecta del sueño:<br>7 pasos para dormir como nunca</h1>
+      <p class="article-sub">Cómo crear un ambiente óptimo de descanso usando los tapones Sleep + 6 hábitos respaldados por especialistas en higiene del sueño.</p>
+      <div class="article-meta"><span>5 min lectura</span><span>Línea Sleep</span><span>Actualizado 2026</span></div>
+    </div>
+  </div>
+
+  <div class="article-content">
+    <p>Dormir mal no es solo cansancio al día siguiente. Es estrés crónico, fallas cognitivas, mal humor, sistema inmune débil. Y la mayoría de las veces, el culpable es <strong>el ruido</strong>: ronquidos de tu pareja, tráfico nocturno, vecinos ruidosos, perros del barrio, alarmas tempranas.</p>
+    <p>La buena noticia: <strong>no necesitas cambiar de casa</strong>. Necesitas una rutina.</p>
+
+    <div class="article-quote">"El 30% de los adultos colombianos reporta insomnio crónico. En el 60% de los casos, el ruido es un factor primario." — Estudio sobre higiene del sueño UNAM 2023.</div>
+
+    <h3>Los 7 pasos de la rutina BOUN Sleep</h3>
+    <ul>
+      <li><strong>1. Cena ligera 3h antes</strong> · Evita digestiones pesadas que interrumpan tu fase REM.</li>
+      <li><strong>2. Pantallas en modo nocturno</strong> · La luz azul retrasa la melatonina hasta 90 minutos.</li>
+      <li><strong>3. Temperatura 18-20°C</strong> · El rango óptimo para que tu cuerpo entre en sueño profundo.</li>
+      <li><strong>4. Coloca tus tapones Sleep</strong> · El sello correcto bloquea hasta 24 dB de ruido ambiente.</li>
+      <li><strong>5. Antifaz para luz residual</strong> · Bloquea el 100% de luz exterior.</li>
+      <li><strong>6. Respiración 4-7-8</strong> · Activa el sistema parasimpático en 3 ciclos.</li>
+      <li><strong>7. Despierta con luz natural</strong> · Resetea tu ritmo circadiano.</li>
+    </ul>
+
+    <h3>¿Qué Sleep elegir?</h3>
+    <p>Depende de tu canal auditivo y nivel de ruido:</p>
+    <ul>
+      <li><strong>Sleep Original (24 dB)</strong> · Sleep ligeros para ruidos moderados (tráfico, viento).</li>
+      <li><strong>Sleep Max (32 dB)</strong> · Para ronquidos fuertes o entornos muy ruidosos.</li>
+      <li><strong>Sleep Kids</strong> · Talla infantil, sin BPA, hipoalergénico.</li>
+    </ul>
+  </div>
+
+  <div class="ann">VIDEO · TUTORIAL</div>
+  <div class="video-block">
+    <div class="video-wrap" style="background:linear-gradient(135deg,#1A1335,#5B4FC2);">
+      <div class="video-play">▶</div>
+      <div class="video-info">
+        <div class="video-title">Cómo colocarte los tapones Sleep correctamente</div>
+        <div class="video-sub">Técnica de rolling + tiro de oreja para sello perfecto · 1:32 min</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ann">CARRUSEL · TODOS LOS SLEEP</div>
+  <div class="sec-title-bar"><h3 class="sec-h2">Llévate tu Sleep ideal<span class="acc">· 10% OFF código DORMIR10</span></h3><a class="sec-link">Ver línea →</a></div>
+  <div class="carrusel">
+    <div class="prod-card"><div class="prod-img"><div class="mock im-sleep">SLEEP ORIG</div><span class="badge-mv">MÁS VENDIDO</span><span class="badge-full">FULL</span></div><div class="pr-price">$24.849</div><div class="pr-name">Sleep Original 24 dB</div><div class="pr-ship">Envío gratis</div></div>
+    <div class="prod-card"><div class="prod-img"><div class="mock im-sleep">SLEEP MAX</div><span class="badge-full">FULL</span></div><div class="pr-price">$45.900</div><div class="pr-name">Sleep Max 32 dB</div><div class="pr-ship">Envío gratis</div></div>
+    <div class="prod-card"><div class="prod-img"><div class="mock im-sleep">KIDS</div><span class="badge-full">FULL</span></div><div class="pr-price">$28.900</div><div class="pr-name">Sleep Kids · infantil</div><div class="pr-ship">Envío gratis</div></div>
+    <div class="prod-card"><div class="prod-img"><div class="mock im-sleep">TRAVEL</div><span class="badge-full">FULL</span></div><div class="pr-price">$38.500</div><div class="pr-name">Sleep Travel + antifaz</div><div class="pr-ship">Envío gratis</div></div>
+    <div class="prod-card"><div class="prod-img"><div class="mock im-sleep">COUPLE</div><span class="badge-full">FULL</span></div><div class="pr-price">$65.000</div><div class="pr-name">Sleep Couple · 2 pares</div><div class="pr-ship">Envío gratis</div></div>
+  </div>
+
+  <div class="ann">ETIQUETAS DE PRODUCTO · Rutina shoppable</div>
+  <div class="sec-title-bar"><h3 class="sec-h2">Arma tu ritual nocturno<span class="acc">· toca los productos</span></h3></div>
+  <div class="shoppable">
+    <div class="shop-img bg-sleep-c">
+      <div class="shop-bg-text">DORMIR</div>
+      <div class="shop-tag tag-1"><div class="shop-tag-img im-sleep">SLEEP</div><div class="shop-tag-info"><div class="shop-tag-name">Sleep Original</div><div class="shop-tag-price">$24.849<small>45% OFF</small></div></div></div>
+      <div class="shop-tag tag-2"><div class="shop-tag-img im-sleep">ANTIFAZ</div><div class="shop-tag-info"><div class="shop-tag-name">Antifaz Premium</div><div class="shop-tag-price">$28.000</div></div></div>
+      <div class="shop-tag tag-3"><div class="shop-tag-img im-sleep">PACK 5</div><div class="shop-tag-info"><div class="shop-tag-name">Pack 5 pares</div><div class="shop-tag-price">$78.900</div></div></div>
+    </div>
+  </div>
+
+  <div class="ann">LISTA · MÁS ARTÍCULOS</div>
+  <div class="sec-title-bar"><h3 class="sec-h2">Sigue leyendo<span class="acc">· del blog BOUN</span></h3></div>
+  <div class="lista-cont">
+    <div class="blog-card"><div class="blog-card-img bg-sleep-c"><span class="blog-tag">SLEEP</span>🌙</div><div class="blog-card-body"><div class="blog-title">Higiene del sueño: la guía completa</div><div class="blog-excerpt">Todo lo que necesitas saber sobre temperatura, luz, alimentación y ruido para dormir bien.</div></div></div>
+    <div class="blog-card"><div class="blog-card-img bg-music-c"><span class="blog-tag">MUSIC</span>🎵</div><div class="blog-card-body"><div class="blog-title">Tinnitus en músicos: prevención</div><div class="blog-excerpt">Por qué el 60% de músicos profesionales sufren tinnitus y cómo evitarlo.</div></div></div>
+    <div class="blog-card"><div class="blog-card-img bg-pet-c"><span class="blog-tag">PETS</span>🐕</div><div class="blog-card-body"><div class="blog-title">Mascotas con ansiedad por ruido</div><div class="blog-excerpt">Cómo identificar y tratar la fonofobia en perros y gatos durante diciembre.</div></div></div>
+  </div>
+</div>
+<div class="footer-space"></div>
+</div>
+
+
+<!-- ============================== -->
+<!-- BLOG: MUSIC -->
+<!-- ============================== -->
+<div class="page" id="blog-music">
+<div class="container">
+  <div class="ann">SUBPÁGINA BLOG · MÚSICA Y DJs</div>
+  <div class="article-hero bg-music-c">
+    <div class="article-hero-content">
+      <div class="article-cat">MUSIC · GUÍA</div>
+      <h1 class="article-title">Músicos y DJs:<br>protege tu oído<br>sin matar la música</h1>
+      <p class="article-sub">La diferencia entre tapones genéricos y filtros profesionales de alta fidelidad. Y por qué cada gramo de espuma cuenta.</p>
+      <div class="article-meta"><span>7 min lectura</span><span>Línea Music</span><span>2026</span></div>
+    </div>
+  </div>
+  <div class="article-content">
+    <p>Si eres músico, DJ, sonidista, fan del directo o trabajas en producción: <strong>tu oído es tu herramienta</strong>. Y como toda herramienta, se desgasta.</p>
+    <div class="article-quote">"El 60% de músicos profesionales sufre algún grado de tinnitus o hipoacusia inducida por ruido." — Hearing Health Foundation 2024.</div>
+    <h3>Qué hace especial a un tapón Music</h3>
+    <ul>
+      <li><strong>Atenuación plana</strong> · Reduce todas las frecuencias por igual (graves, medios, agudos) en vez de cortar los altos.</li>
+      <li><strong>Filtro acústico</strong> · Materiales tipo membrana que dejan pasar el sonido distorsionando lo mínimo posible.</li>
+      <li><strong>Reutilizables</strong> · Silicona médica, no espuma de un solo uso.</li>
+      <li><strong>Discretos</strong> · Color carne o transparente, no se notan en escenario.</li>
+    </ul>
+    <h3>Comparativa rápida</h3>
+    <p>Un tapón Sleep estándar atenúa <strong>24 dB cortando agudos</strong> → la música suena "tapada". Un Music HiFi atenúa <strong>22 dB de forma plana</strong> → la música suena <em>igual pero más bajita</em>. Esa es toda la diferencia.</p>
+  </div>
+  <div class="ann">CARRUSEL · LÍNEA MUSIC</div>
+  <div class="sec-title-bar"><h3 class="sec-h2">Tu protección Music<span class="acc">· 15% OFF en BOUN15</span></h3><a class="sec-link">Ver todos →</a></div>
+  <div class="carrusel">
+    <div class="prod-card"><div class="prod-img"><div class="mock im-music">MUSIC HIFI</div><span class="badge-mv">MÁS VENDIDO</span><span class="badge-full">FULL</span></div><div class="pr-price">$69.999</div><div class="pr-name">Music HiFi 22 dB plano</div><div class="pr-ship">Envío gratis</div></div>
+    <div class="prod-card"><div class="prod-img"><div class="mock im-music">MUSIC PRO</div><span class="badge-full">FULL</span></div><div class="pr-price">$89.900</div><div class="pr-name">Music Pro · 3 filtros</div><div class="pr-ship">Envío gratis</div></div>
+    <div class="prod-card"><div class="prod-img"><div class="mock im-music">DJ</div><span class="badge-full">FULL</span></div><div class="pr-price">$64.500</div><div class="pr-name">Music DJ · monitor IEM</div><div class="pr-ship">Envío gratis</div></div>
+    <div class="prod-card"><div class="prod-img"><div class="mock im-music">FESTIVAL</div><span class="badge-full">FULL</span></div><div class="pr-price">$35.900</div><div class="pr-name">Music Festival pack 3</div><div class="pr-ship">Envío gratis</div></div>
+    <div class="prod-card"><div class="prod-img"><div class="mock im-music">KIDS</div><span class="badge-full">FULL</span></div><div class="pr-price">$38.900</div><div class="pr-name">Music Kids · conciertos infantil</div><div class="pr-ship">Envío gratis</div></div>
+  </div>
+</div>
+<div class="footer-space"></div>
+</div>
+
+
+<!-- ============================== -->
+<!-- BLOG: SWIM -->
+<!-- ============================== -->
+<div class="page" id="blog-swim">
+<div class="container">
+  <div class="ann">SUBPÁGINA BLOG · NATACIÓN</div>
+  <div class="article-hero bg-swim-c">
+    <div class="article-hero-content">
+      <div class="article-cat">SWIM · CUIDADO</div>
+      <h1 class="article-title">Adiós oído<br>de nadador</h1>
+      <p class="article-sub">Cuidado auditivo en el agua. Por qué la otitis externa se previene con buen sellado y cómo elegir tu Swim ideal según tu uso.</p>
+      <div class="article-meta"><span>4 min lectura</span><span>Línea Swim</span><span>2026</span></div>
+    </div>
+  </div>
+  <div class="article-content">
+    <p>Si nadas frecuentemente, te suena: <strong>el oído lleno de agua que no sale</strong>. Lo agitas, saltas, te tiras hacia un lado. Y al día siguiente — dolor, picor, pérdida temporal de audición. Eso es <strong>otitis externa</strong>, conocida como "oído de nadador".</p>
+    <div class="article-quote">"La otitis externa afecta al 10% de la población en algún momento de su vida. En nadadores frecuentes, la incidencia sube al 50%." — OMS, salud auditiva acuática 2023.</div>
+    <h3>Cómo prevenirla</h3>
+    <ul>
+      <li><strong>Sella el canal auditivo</strong> · Usa tapones Swim de silicona moldeable.</li>
+      <li><strong>Seca con toalla suave</strong> · Nunca con bastoncillo dentro del canal.</li>
+      <li><strong>Inclina la cabeza</strong> · Si entró agua, tírate hacia el lado y mueve la mandíbula.</li>
+      <li><strong>Gotas auditivas preventivas</strong> · Alcohol + vinagre en partes iguales después de nadar.</li>
+    </ul>
+    <h3>Tipos de Swim BOUN</h3>
+    <ul>
+      <li><strong>Swim Original</strong> · Silicona moldeable, para natación recreativa.</li>
+      <li><strong>Swim Pro</strong> · Con cordón flotante + arnés deportivo.</li>
+      <li><strong>Swim Surf</strong> · Vented · evita el "oído de surfista" (exostosis).</li>
+      <li><strong>Swim Kids</strong> · Talla infantil + cintillo.</li>
+    </ul>
+  </div>
+  <div class="ann">CARRUSEL · LÍNEA SWIM</div>
+  <div class="carrusel">
+    <div class="prod-card"><div class="prod-img"><div class="mock im-swim">SWIM ORG</div><span class="badge-full">FULL</span></div><div class="pr-price">$38.500</div><div class="pr-name">Swim Original silicona</div><div class="pr-ship">Envío gratis</div></div>
+    <div class="prod-card"><div class="prod-img"><div class="mock im-swim">SWIM PRO</div><span class="badge-full">FULL</span></div><div class="pr-price">$52.900</div><div class="pr-name">Swim Pro · arnés deportivo</div><div class="pr-ship">Envío gratis</div></div>
+    <div class="prod-card"><div class="prod-img"><div class="mock im-swim">KIDS</div><span class="badge-full">FULL</span></div><div class="pr-price">$32.900</div><div class="pr-name">Swim Kids + cintillo</div><div class="pr-ship">Envío gratis</div></div>
+    <div class="prod-card"><div class="prod-img"><div class="mock im-swim">SURF</div><span class="badge-full">FULL</span></div><div class="pr-price">$48.900</div><div class="pr-name">Swim Surf vented</div><div class="pr-ship">Envío gratis</div></div>
+    <div class="prod-card"><div class="prod-img"><div class="mock im-swim">PACK 4</div><span class="badge-full">FULL</span></div><div class="pr-price">$120.000</div><div class="pr-name">Swim Family pack 4</div><div class="pr-ship">Envío gratis</div></div>
+  </div>
+</div>
+<div class="footer-space"></div>
+</div>
+
+
+<!-- ============================== -->
+<!-- BLOG: MOTO -->
+<!-- ============================== -->
+<div class="page" id="blog-moto">
+<div class="container">
+  <div class="ann">SUBPÁGINA BLOG · MOTOCICLISTAS</div>
+  <div class="article-hero bg-moto-c">
+    <div class="article-hero-content">
+      <div class="article-cat">MOTO · RUTA</div>
+      <h1 class="article-title">El silbido<br>del viento mata<br>tu oído</h1>
+      <p class="article-sub">Sí, más que el motor. A 100 km/h el ruido del viento sobrepasa los 100 dB. Tapones Moto los reducen sin tapar voces ni bocinas.</p>
+      <div class="article-meta"><span>6 min lectura</span><span>Línea Moto</span><span>2026</span></div>
+    </div>
+  </div>
+  <div class="article-content">
+    <p>Si manejas moto regularmente <strong>sin protección auditiva</strong>, estás perdiendo audición cada viaje. No es exageración, es física: el viento entrando al casco genera ruido turbulento que supera los 100 dB sostenidos. Por encima de 85 dB, la pérdida es acumulativa e irreversible.</p>
+    <div class="article-quote">"Motociclistas con +5 años de uso diario sin protección presentan pérdida auditiva en agudos del 30% sobre promedio poblacional." — Estudio Universidad Javeriana 2022.</div>
+    <h3>Cómo elegir tapones Moto correctos</h3>
+    <ul>
+      <li><strong>Atenuación selectiva</strong> · Cortan el ruido sostenido del viento pero dejan pasar voces y bocinas.</li>
+      <li><strong>Sin cordón</strong> · No interfiere con el casco.</li>
+      <li><strong>Material respirable</strong> · Para no acumular humedad en viajes largos.</li>
+      <li><strong>Discreto</strong> · No sobresale ni presiona contra el acolchado del casco.</li>
+    </ul>
+    <h3>Tipos BOUN Moto</h3>
+    <ul>
+      <li><strong>Moto Original (28 dB)</strong> · Uso diario, ciudad y ruta.</li>
+      <li><strong>Moto Pro</strong> · 3 filtros intercambiables según velocidad.</li>
+      <li><strong>Moto Touring</strong> · Para viajes largos, kit 4 pares.</li>
+      <li><strong>Moto Urban</strong> · Ultra-ligeros para uso intermitente.</li>
+    </ul>
+  </div>
+  <div class="ann">CARRUSEL · LÍNEA MOTO</div>
+  <div class="carrusel">
+    <div class="prod-card"><div class="prod-img"><div class="mock im-moto">MOTO 28</div><span class="badge-mv">MÁS VENDIDO</span><span class="badge-full">FULL</span></div><div class="pr-price">$48.900</div><div class="pr-name">Moto Original 28 dB</div><div class="pr-ship">Envío gratis</div></div>
+    <div class="prod-card"><div class="prod-img"><div class="mock im-moto">PRO</div><span class="badge-full">FULL</span></div><div class="pr-price">$72.900</div><div class="pr-name">Moto Pro · 3 filtros</div><div class="pr-ship">Envío gratis</div></div>
+    <div class="prod-card"><div class="prod-img"><div class="mock im-moto">TOURING</div><span class="badge-full">FULL</span></div><div class="pr-price">$65.000</div><div class="pr-name">Moto Touring pack 4</div><div class="pr-ship">Envío gratis</div></div>
+    <div class="prod-card"><div class="prod-img"><div class="mock im-moto">URBAN</div><span class="badge-full">FULL</span></div><div class="pr-price">$38.500</div><div class="pr-name">Moto Urban ligeros</div><div class="pr-ship">Envío gratis</div></div>
+    <div class="prod-card"><div class="prod-img"><div class="mock im-moto">FILTROS</div><span class="badge-full">FULL</span></div><div class="pr-price">$22.000</div><div class="pr-name">Filtros recambio Moto</div><div class="pr-ship">Envío gratis</div></div>
+  </div>
+</div>
+<div class="footer-space"></div>
+</div>
+
+
+<!-- ============================== -->
+<!-- BLOG: INDUSTRIAL -->
+<!-- ============================== -->
+<div class="page" id="blog-ind">
+<div class="container">
+  <div class="ann">SUBPÁGINA BLOG · INDUSTRIAL · EPP</div>
+  <div class="article-hero bg-ind-c">
+    <div class="article-hero-content">
+      <div class="article-cat" style="background:rgba(0,0,0,0.2);border-color:rgba(0,0,0,0.4);color:#000;">INDUSTRIAL · EPP</div>
+      <h1 class="article-title">Normativa EPP<br>auditivo en Colombia</h1>
+      <p class="article-sub">Qué exige la Resolución 1796 de 2018 sobre EPP auditivo y cómo cumplir sin pagar de más por tus equipos.</p>
+      <div class="article-meta" style="color:#000;opacity:0.8;"><span>8 min lectura</span><span>Línea Industrial</span><span>SST</span></div>
+    </div>
+  </div>
+  <div class="article-content">
+    <p>Si eres responsable de SST, jefe de producción o trabajas en sectores expuestos a ruido (construcción, minería, manufactura, aeropuertos), necesitas saber qué exige la ley colombiana en protección auditiva. Esta guía resume lo esencial.</p>
+    <h3>Resolución 1796 de 2018 · puntos clave</h3>
+    <ul>
+      <li><strong>Evaluación obligatoria</strong> · Medición de niveles de ruido cada 12 meses.</li>
+      <li><strong>EPP cuando se superan 85 dB</strong> · Dotación obligatoria al trabajador.</li>
+      <li><strong>SNR mínimo certificado</strong> · Los tapones deben tener certificación ANSI o equivalente.</li>
+      <li><strong>Capacitación</strong> · Inducción al uso correcto, en idioma del trabajador.</li>
+      <li><strong>Auditorías</strong> · Reposición periódica documentada.</li>
+    </ul>
+    <h3>Qué tapones cumplen</h3>
+    <p>Los BOUN Industrial están certificados <strong>ANSI S3.19 con SNR 32 dB</strong> y vienen con ficha técnica + factura electrónica para soporte SST.</p>
+  </div>
+  <div class="ann">CARRUSEL · LÍNEA INDUSTRIAL</div>
+  <div class="carrusel">
+    <div class="prod-card"><div class="prod-img"><div class="mock im-ind">IND STD</div><span class="badge-mv">MÁS VENDIDO</span><span class="badge-full">FULL</span></div><div class="pr-price">$38.900</div><div class="pr-name">Industrial Std 32 dB SNR</div><div class="pr-ship">Envío gratis</div></div>
+    <div class="prod-card"><div class="prod-img"><div class="mock im-ind">IND PRO</div><span class="badge-full">FULL</span></div><div class="pr-price">$89.000</div><div class="pr-name">Industrial Pro + estuche</div><div class="pr-ship">Envío gratis</div></div>
+    <div class="prod-card"><div class="prod-img"><div class="mock im-ind">PACK 50</div><span class="badge-full">FULL</span></div><div class="pr-price">$145.000</div><div class="pr-name">Pack empresa 50 pares</div><div class="pr-ship">Envío gratis</div></div>
+    <div class="prod-card"><div class="prod-img"><div class="mock im-ind">ELECTRONIC</div><span class="badge-full">FULL</span></div><div class="pr-price">$215.000</div><div class="pr-name">Industrial Electronic anti-impacto</div><div class="pr-ship">Envío gratis</div></div>
+    <div class="prod-card"><div class="prod-img"><div class="mock im-ind">DISPENS</div><span class="badge-full">FULL</span></div><div class="pr-price">$95.000</div><div class="pr-name">Dispensador pared 200u</div><div class="pr-ship">Envío gratis</div></div>
+  </div>
+</div>
+<div class="footer-space"></div>
+</div>
+
+
+<!-- ============================== -->
+<!-- BLOG: PETS ⭐ -->
+<!-- ============================== -->
+<div class="page" id="blog-pets">
+<div class="container">
+  <div class="ann new">SUBPÁGINA BLOG · MASCOTAS<span class="dim">⭐ Nueva línea · destacar Diciembre</span></div>
+  <div class="article-hero bg-pet-c">
+    <div class="article-hero-content">
+      <span class="new-flag" style="margin-bottom:14px;">RECIÉN LANZADO</span>
+      <div class="article-cat">PETS · ANTI-ESTRÉS</div>
+      <h1 class="article-title">Diciembre sin pánico:<br>protege a tu mascota<br>de los fuegos</h1>
+      <p class="article-sub">Cómo introducir los tapones Pets paso a paso para que tu perro o gato los acepte sin estrés. Guía de un veterinario etólogo.</p>
+      <div class="article-meta"><span>6 min lectura</span><span>Línea Pets · NUEVO</span><span>Aprobado por vet</span></div>
+    </div>
+  </div>
+  <div class="article-content">
+    <p>La <strong>fonofobia</strong> (miedo a ruidos fuertes) afecta a <strong>1 de cada 3 perros</strong> y se intensifica drásticamente en diciembre. Tormentas, fuegos artificiales, pólvora vecinal, taladros, secadores. El sistema nervioso de un perro o gato procesa los ruidos <strong>4 a 10 veces más intensos que el humano</strong>.</p>
+    <div class="article-quote">"El 89% de mascotas extraviadas durante diciembre huyen por miedo a ruidos. La protección auditiva preventiva reduce la fuga en un 73%." — Federación Colombiana de Veterinarios 2024.</div>
+    <h3>Síntomas de pánico auditivo</h3>
+    <ul>
+      <li>Jadeo excesivo, salivación</li>
+      <li>Esconderse en lugares cerrados</li>
+      <li>Temblores, micción involuntaria</li>
+      <li>Aullidos prolongados</li>
+      <li>Intentos de escape (rompen mallas, puertas)</li>
+    </ul>
+    <h3>Cómo introducir los tapones Pets paso a paso</h3>
+    <ul>
+      <li><strong>Semana 1 · Asociación positiva</strong> · Muéstrale los tapones cerca de su comida 5 min/día.</li>
+      <li><strong>Semana 2 · Toque suave</strong> · Acércalos a sus orejas SIN ponerlos. Premio.</li>
+      <li><strong>Semana 3 · Colocación corta</strong> · Pon uno por 30 segundos. Premia inmediato.</li>
+      <li><strong>Semana 4 · Uso completo</strong> · Ambos puestos durante una caminata corta.</li>
+      <li><strong>Día D · Diciembre</strong> · Listo para tormenta o fuegos artificiales.</li>
+    </ul>
+    <h3>Tallas Pets</h3>
+    <ul>
+      <li><strong>Pets Dog S</strong> · Razas pequeñas (Chihuahua, Yorkshire) hasta 10 kg.</li>
+      <li><strong>Pets Dog M</strong> · Razas medianas (Beagle, Cocker) 10-25 kg.</li>
+      <li><strong>Pets Dog L</strong> · Razas grandes (Labrador, Pastor) +25 kg.</li>
+      <li><strong>Pets Cat</strong> · Talla única, silicona ultrasuave.</li>
+      <li><strong>Pets Equino</strong> · Caballos · transporte y competición.</li>
+    </ul>
+  </div>
+  <div class="ann">VIDEO · TUTORIAL VETERINARIO</div>
+  <div class="video-block">
+    <div class="video-wrap bg-pet-c">
+      <div class="video-play">▶</div>
+      <div class="video-info">
+        <div class="video-title">Cómo introducir los tapones Pets a tu mascota</div>
+        <div class="video-sub">Con la Dra. Carolina Rivera · veterinaria etóloga · 4:18 min</div>
+      </div>
+    </div>
+  </div>
+  <div class="ann new">CARRUSEL · LÍNEA PETS</div>
+  <div class="sec-title-bar"><h3 class="sec-h2"><span class="new-flag">NUEVO</span>Toda la línea Pets<span class="acc">· 10% OFF con PETS10</span></h3><a class="sec-link">Ver todos →</a></div>
+  <div class="carrusel">
+    <div class="prod-card"><div class="prod-img"><div class="mock im-pet">DOG S</div><span class="badge-nu">NUEVO</span><span class="badge-full">FULL</span></div><div class="pr-price">$39.900</div><div class="pr-name">Pets Dog S · perros pequeños</div><div class="pr-ship">Envío gratis</div></div>
+    <div class="prod-card"><div class="prod-img"><div class="mock im-pet">DOG M</div><span class="badge-nu">NUEVO</span><span class="badge-full">FULL</span></div><div class="pr-price">$42.900</div><div class="pr-name">Pets Dog M · perros medianos</div><div class="pr-ship">Envío gratis</div></div>
+    <div class="prod-card"><div class="prod-img"><div class="mock im-pet">DOG L</div><span class="badge-nu">NUEVO</span><span class="badge-full">FULL</span></div><div class="pr-price">$48.900</div><div class="pr-name">Pets Dog L · perros grandes</div><div class="pr-ship">Envío gratis</div></div>
+    <div class="prod-card"><div class="prod-img"><div class="mock im-pet">CAT</div><span class="badge-nu">NUEVO</span><span class="badge-full">FULL</span></div><div class="pr-price">$35.900</div><div class="pr-name">Pets Cat · gatos · talla única</div><div class="pr-ship">Envío gratis</div></div>
+    <div class="prod-card"><div class="prod-img"><div class="mock im-pet">KIT TORMENTAS</div><span class="badge-nu">KIT COMPLETO</span><span class="badge-full">FULL</span></div><div class="pr-price">$52.900</div><div class="pr-name">Pets Anti-Stress kit completo</div><div class="pr-ship">Envío gratis</div></div>
+  </div>
+  <div class="ann">LISTA · TIPS ADICIONALES</div>
+  <div class="lista-cont">
+    <div class="blog-card"><div class="blog-card-img bg-pet-c"><span class="blog-tag">TORMENTAS</span>⛈️</div><div class="blog-card-body"><div class="blog-title">Espacios seguros en tormenta</div><div class="blog-excerpt">Cómo crear un refugio sensorial en casa para reducir la ansiedad de tu mascota.</div></div></div>
+    <div class="blog-card"><div class="blog-card-img bg-pet-c"><span class="blog-tag">VIAJES</span>✈️</div><div class="blog-card-body"><div class="blog-title">Mascotas en avión y carretera</div><div class="blog-excerpt">El ruido del cargo bin y la cabina puede ser traumático. Cómo prevenirlo.</div></div></div>
+    <div class="blog-card"><div class="blog-card-img bg-pet-c"><span class="blog-tag">GROOMING</span>🛁</div><div class="blog-card-body"><div class="blog-title">Baño sin trauma con Pets Cat</div><div class="blog-excerpt">Por qué el ruido del secador es peor que el agua para tu gato — y cómo solucionarlo.</div></div></div>
+  </div>
+</div>
+<div class="footer-space"></div>
+</div>
+
+
+<!-- ============================== -->
+<!-- CATEGORÍA: MASCOTAS -->
+<!-- ============================== -->
+<div class="page" id="cat-mascotas">
+<div class="container">
+  <div class="ann new">CATEGORÍA ML · MASCOTAS<span class="dim">Página auto-generada por categoría · totalmente customizable</span></div>
+  <div class="encab-portada" style="background:linear-gradient(135deg,#062818 0%,#1F9E6E 50%,#3ECF8E 100%);">
+    <div class="encab-content">
+      <div class="encab-eyebrow">Categoría · BOUN Pets</div>
+      <h1 class="encab-title">CUIDAMOS<br><span style="color:#FFD60A;">SUS OÍDOS.</span></h1>
+      <p class="encab-sub">Protección auditiva veterinaria para perros, gatos y caballos. Fuegos, tormentas, baño, transporte, grooming.</p>
+      <div class="encab-badges">
+        <span class="encab-badge">🐕 Para perros</span>
+        <span class="encab-badge">🐈 Para gatos</span>
+        <span class="encab-badge">🐴 Para caballos</span>
+        <span class="encab-badge">✓ Aprobado vet</span>
+      </div>
+    </div>
+    <div class="decor-icon" style="font-size:160px;">🐾</div>
+  </div>
+
+  <div class="banner-principal" style="background:linear-gradient(135deg,#0A2818,#1F9E6E);">
+    <div class="bp-content">
+      <div class="bp-eyebrow">⭐ Recién lanzado · 10% OFF estreno</div>
+      <h2 class="bp-title">Diciembre sin<br>pánico.</h2>
+      <p class="bp-sub">Tapones diseñados con veterinarios etólogos. Reducen el estrés por fuegos artificiales sin tapar el canal completamente.</p>
+      <a class="bp-cta" style="background:#FFD60A;">Comprar ahora · PETS10</a>
+    </div>
+    <div class="decor-icon" style="font-size:200px;color:rgba(255,255,255,0.1);">🐕</div>
+  </div>
+
+  <div class="ann">CARRUSEL · POR TIPO DE MASCOTA</div>
+  <div class="sec-title-bar"><h3 class="sec-h2">Tu compañero merece silencio<span class="acc">· por tipo</span></h3></div>
+  <div class="cat-carrusel" style="grid-template-columns:repeat(3,1fr);">
+    <div class="cat-card"><div class="cat-icon p" style="background:linear-gradient(135deg,#FFB627,#FF8A1F);">🐕</div><div class="cat-name">Perros</div><div class="cat-desc">Tallas S/M/L</div></div>
+    <div class="cat-card"><div class="cat-icon p" style="background:linear-gradient(135deg,#3ECF8E,#1F9E6E);">🐈</div><div class="cat-name">Gatos</div><div class="cat-desc">Talla única</div></div>
+    <div class="cat-card"><div class="cat-icon p" style="background:linear-gradient(135deg,#8B7BD8,#5B4FC2);">🐴</div><div class="cat-name">Caballos</div><div class="cat-desc">Transporte y competición</div></div>
+  </div>
+
+  <div class="ann">GALERÍA · TODOS LOS PETS</div>
+  <div class="galeria" style="grid-template-rows:1fr;">
+    <div class="prod-card"><div class="prod-img"><div class="mock im-pet">DOG S</div><span class="badge-nu">NUEVO</span></div><div class="pr-price">$39.900</div><div class="pr-name">Pets Dog S</div><div class="pr-ship">Envío gratis</div></div>
+    <div class="prod-card"><div class="prod-img"><div class="mock im-pet">DOG M</div><span class="badge-nu">NUEVO</span></div><div class="pr-price">$42.900</div><div class="pr-name">Pets Dog M</div><div class="pr-ship">Envío gratis</div></div>
+    <div class="prod-card"><div class="prod-img"><div class="mock im-pet">DOG L</div><span class="badge-nu">NUEVO</span></div><div class="pr-price">$48.900</div><div class="pr-name">Pets Dog L</div><div class="pr-ship">Envío gratis</div></div>
+    <div class="prod-card"><div class="prod-img"><div class="mock im-pet">CAT</div><span class="badge-nu">NUEVO</span></div><div class="pr-price">$35.900</div><div class="pr-name">Pets Cat</div><div class="pr-ship">Envío gratis</div></div>
+  </div>
+
+  <div class="ann">PRODUCTOS ADICIONALES MASCOTAS (ya en venta)</div>
+  <div class="carrusel">
+    <div class="prod-card"><div class="prod-img"><div class="mock im-pet">RASCADOR</div><span class="badge-full">FULL</span></div><div class="pr-old">$1.699.999</div><div class="pr-price">$985.999<span class="pr-off">42% OFF</span></div><div class="pr-name">Rascador Árbol Gatos 5 Niveles</div><div class="pr-ship">Envío gratis</div></div>
+    <div class="prod-card"><div class="prod-img"><div class="mock im-pet">COCHE</div><span class="badge-full">FULL</span></div><div class="pr-old">$1.499.999</div><div class="pr-price">$999.999<span class="pr-off">33% OFF</span></div><div class="pr-name">Coche Mascotas Guacal 2.0</div><div class="pr-ship">Envío gratis</div></div>
+    <div class="prod-card"><div class="prod-img"><div class="mock im-pet">KIT</div><span class="badge-nu">NUEVO</span></div><div class="pr-price">$52.900</div><div class="pr-name">Anti-Stress kit completo</div><div class="pr-ship">Envío gratis</div></div>
+    <div class="prod-card"><div class="prod-img"><div class="mock im-pet">EQUINO</div><span class="badge-nu">NUEVO</span></div><div class="pr-price">$78.900</div><div class="pr-name">Pets Equino caballos</div><div class="pr-ship">Envío gratis</div></div>
+    <div class="prod-card"><div class="prod-img"><div class="mock im-pet">SECADOR</div></div><div class="pr-price">$28.500</div><div class="pr-name">Funda silencio secador</div><div class="pr-ship">Envío gratis</div></div>
+  </div>
+
+  <div class="ann">VIDEO · TESTIMONIO</div>
+  <div class="video-block">
+    <div class="video-wrap bg-pet-c">
+      <div class="video-play">▶</div>
+      <div class="video-info">
+        <div class="video-title">"Mi labrador ya no sufre diciembre"</div>
+        <div class="video-sub">Testimonio · María, Bogotá · 2:14 min</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+<div class="footer-space"></div>
+</div>
+
+
+<!-- ============================== -->
+<!-- COMPONENTES (Legend / Cheat sheet) -->
+<!-- ============================== -->
+<div class="page" id="componentes">
+<div class="container">
+<div class="legend-page">
+  <h2 class="legend-title">📋 Todos los componentes ML disponibles</h2>
+  <p class="legend-sub">Esto es lo que el panel "Editar diseño" de Mi Página permite agregar. Sin HTML/CSS. Auditoría en vivo realizada el 03/06/2026.</p>
+
+  <h3 style="font-size:18px;font-weight:700;color:#0A0A0F;margin:24px 0 12px;">🖼 Contenido</h3>
+  <div class="legend-grid">
+    <div class="legend-card"><h4><span class="legend-icon">1</span>Encabezado</h4><p>Header obligatorio · nombre tienda + logo + portadas móvil/desktop</p><div class="specs">Logo: 500×500 · Móvil: 720×160 · Desktop: 1920×100 (strip)</div></div>
+    <div class="legend-card"><h4><span class="legend-icon">2</span>Banner principal</h4><p>Imagen hero ancha con texto destacado · jerarquía principal</p><div class="specs">Recomendado: 1920×500</div></div>
+    <div class="legend-card"><h4><span class="legend-icon">3</span>Banner secundario</h4><p>Banner pequeño · jerarquía menor · sub-promo</p><div class="specs">Recomendado: 1920×250</div></div>
+    <div class="legend-card"><h4><span class="legend-icon">4</span>Lista de contenido</h4><p>Para listados de noticias, eventos, promociones · perfecto para BLOG</p><div class="specs">3+ cards · imagen + título + descripción + link</div></div>
+    <div class="legend-card"><h4><span class="legend-icon">5</span>Texto</h4><p>Bloque editorial · título + cuerpo + CTA opcional</p><div class="specs">Texto plano · sin formato custom</div></div>
+    <div class="legend-card"><h4><span class="legend-icon">6</span>Video</h4><p>Video destacado embebido · título + descripción</p><div class="specs">URL YouTube / video file</div></div>
+  </div>
+
+  <h3 style="font-size:18px;font-weight:700;color:#0A0A0F;margin:24px 0 12px;">🛒 Productos</h3>
+  <div class="legend-grid">
+    <div class="legend-card"><h4><span class="legend-icon">7</span>Producto destacado</h4><p>1 producto único featured con título y CTA fuerte</p><div class="specs">Selección manual</div></div>
+    <div class="legend-card"><h4><span class="legend-icon">8</span>Carrusel de productos</h4><p>Slider horizontal de productos · grupos por colección</p><div class="specs">Manual o automático · 5 visibles + scroll</div></div>
+    <div class="legend-card new"><h4><span class="legend-icon">9</span>Etiquetas de producto</h4><p>Imagen shoppable con tags clickeables sobre la imagen</p><div class="specs">Hasta N tags · ideal "shop the look"</div></div>
+    <div class="legend-card"><h4><span class="legend-icon">10</span>Galería de productos</h4><p>Grid · diseño 1 fila o 2 filas</p><div class="specs">8 productos visibles</div></div>
+  </div>
+
+  <h3 style="font-size:18px;font-weight:700;color:#0A0A0F;margin:24px 0 12px;">📂 Categorías</h3>
+  <div class="legend-grid">
+    <div class="legend-card"><h4><span class="legend-icon">11</span>Carrusel de categorías</h4><p>Slider de categorías con imagen + nombre · acceso rápido</p><div class="specs">Imagen custom por categoría</div></div>
+    <div class="legend-card"><h4><span class="legend-icon">12</span>Galería de categorías</h4><p>Grid de categorías con imagen hero personalizada</p><div class="specs">Hasta 6 categorías visibles</div></div>
+  </div>
+
+  <h3 style="font-size:18px;font-weight:700;color:#0A0A0F;margin:24px 0 12px;">⚡ Nativos ML</h3>
+  <div class="legend-grid">
+    <div class="legend-card"><h4><span class="legend-icon">13</span>Cupones</h4><p>Cupones de descuento auto-shown · sistema nativo ML</p><div class="specs">Crear desde panel Cupones</div></div>
+    <div class="legend-card"><h4><span class="legend-icon">14</span>Oferta relámpago</h4><p>Descuentos por tiempo limitado con countdown</p><div class="specs">Crear desde panel Ofertas</div></div>
+    <div class="legend-card"><h4><span class="legend-icon">15</span>Clips</h4><p>Videos cortos verticales tipo TikTok dentro de ML</p><div class="specs">Subida desde Mercado Clips</div></div>
+  </div>
+
+  <h3 style="font-size:18px;font-weight:700;color:#0A0A0F;margin:24px 0 12px;">📑 Multi-página</h3>
+  <div class="legend-grid">
+    <div class="legend-card"><h4><span class="legend-icon">16</span>Subpáginas custom</h4><p>Crear páginas adicionales · templates Blog / Promociones / En blanco</p><div class="specs">Ilimitadas · agregar al menú</div></div>
+    <div class="legend-card"><h4><span class="legend-icon">17</span>Categorías ML</h4><p>Páginas auto-generadas por cada categoría con productos · customizables</p><div class="specs">Industrias, Mascotas, Deportes, etc.</div></div>
+    <div class="legend-card"><h4><span class="legend-icon">18</span>Agrupadores</h4><p>Colecciones custom de productos para reutilizar en carruseles/galerías</p><div class="specs">Reutilizables en toda la tienda</div></div>
+  </div>
+
+  <h3 style="font-size:18px;font-weight:700;color:#0A0A0F;margin:24px 0 12px;">❌ Lo que NO permite ML</h3>
+  <div class="legend-grid">
+    <div class="legend-card" style="background:#FFF5F5;border-color:#FFCCCC;"><h4>HTML/CSS custom</h4><p>Sin código personalizado · solo bloques del editor</p></div>
+    <div class="legend-card" style="background:#FFF5F5;border-color:#FFCCCC;"><h4>Fuentes propias</h4><p>Tipografía nativa de ML (Proxima Nova)</p></div>
+    <div class="legend-card" style="background:#FFF5F5;border-color:#FFCCCC;"><h4>Animaciones</h4><p>Sin transiciones o efectos custom</p></div>
+    <div class="legend-card" style="background:#FFF5F5;border-color:#FFCCCC;"><h4>Header/Footer global</h4><p>El header de ML no se modifica</p></div>
+    <div class="legend-card" style="background:#FFF5F5;border-color:#FFCCCC;"><h4>Enlaces externos</h4><p>Solo navegación interna de ML</p></div>
+    <div class="legend-card" style="background:#FFF5F5;border-color:#FFCCCC;"><h4>Iframes / Widgets externos</h4><p>Sin embebidos de terceros</p></div>
+  </div>
+
+  <div style="margin-top:30px;padding:20px;background:#0A0A0F;color:#fff;border-radius:8px;border-left:6px solid #D4A853;">
+    <h3 style="color:#D4A853;font-size:16px;margin-bottom:10px;">🎯 Resumen estratégico para BOUN</h3>
+    <p style="font-size:13px;line-height:1.7;opacity:0.9;">Con los 18 componentes disponibles + multi-página, podemos construir un ecosistema completo: <strong style="color:#D4A853;">Inicio editorial</strong>, <strong style="color:#D4A853;">subpágina Conoce BOUN</strong>, <strong style="color:#D4A853;">6 artículos de blog</strong> (uno por línea, con rutinas/guías/tips), y <strong style="color:#D4A853;">páginas de categoría customizadas</strong> (Mascotas, Industrias, Ropa y Accesorios). Total estimado: 12-14 páginas conectadas, todas con la misma estética nocturna + dorada de la marca.</p>
+  </div>
+
+</div>
+</div>
+<div class="footer-space"></div>
+</div>
+
+
+<!-- Floating badge -->
+<div class="ml-badge">📐 MOCKUP · Edita en panel de ML</div>
+
+<script>
+function goPage(id, btn){
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.mockup-tab').forEach(t => t.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+
+</body>
+</html>
